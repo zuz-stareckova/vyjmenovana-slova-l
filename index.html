@@ -6,30 +6,24 @@
   <title>Tajemství starého vodního mlýna – Vyjmenovaná slova po L</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Rubik:wght@600;700;800&display=swap&subset=latin-ext" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-deep: #132a2e;
-      --bg-river: #1c434a;
-      --parchment: rgba(255, 253, 247, 0.95);
-      --parchment-solid: #fffdf7;
-      --parchment-warm: #fef5e1;
-      --border-wood: #8c5828;
-      --border-gold: #e59a24;
-      --text-dark: #2c1a0e;
-      --text-muted: #5c4028;
+      --bg-deep: #12282d;
+      --glass-card: rgba(255, 251, 240, 0.88);
+      --glass-card-strong: rgba(255, 252, 245, 0.94);
+      --border-wood: #8c5523;
+      --border-gold: #eab308;
+      --text-dark: #2a180b;
+      --text-muted: #5c3d24;
       --primary: #d97706;
-      --primary-hover: #b45309;
       --primary-shadow: #78350f;
       --emerald: #15803d;
       --emerald-light: #dcfce7;
       --danger: #dc2626;
       --danger-light: #fee2e2;
-      --sky: #0284c7;
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --shadow-card: 0 18px 40px rgba(8, 22, 26, 0.42), 0 2px 8px rgba(0, 0, 0, 0.2);
+      --shadow-float: 0 16px 38px rgba(8, 20, 24, 0.45), 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
     * {
@@ -40,23 +34,23 @@
     }
 
     body {
-      font-family: 'Nunito', sans-serif;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-deep);
       color: var(--text-dark);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
-    h1, h2, h3, .font-display {
-      font-family: 'Fredoka', sans-serif;
-      letter-spacing: 0.01em;
+    h1, h2, h3, .font-heading {
+      font-family: 'Rubik', 'Nunito', sans-serif;
+      letter-spacing: -0.01em;
     }
 
     button {
-      font-family: 'Fredoka', sans-serif;
+      font-family: 'Rubik', 'Nunito', sans-serif;
       cursor: pointer;
       border: none;
       outline: none;
@@ -71,32 +65,32 @@
       left: 0;
       right: 0;
       z-index: 90;
-      background: rgba(16, 38, 43, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 2px solid rgba(245, 158, 11, 0.45);
-      padding: 10px 16px;
+      background: rgba(14, 34, 39, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(250, 204, 21, 0.45);
+      padding: 8px 16px;
       color: #fffbeb;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
 
     .hud-inner {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .hud-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-family: 'Fredoka', sans-serif;
+      gap: 8px;
+      font-family: 'Rubik', sans-serif;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: #fde68a;
     }
 
@@ -107,23 +101,22 @@
     }
 
     .hud-btn {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       color: #fffbeb;
-      border: 1.5px solid rgba(253, 230, 138, 0.35);
-      padding: 7px 14px;
+      border: 1.5px solid rgba(253, 230, 138, 0.38);
+      padding: 6px 13px;
       border-radius: 12px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .hud-btn:hover {
-      background: rgba(245, 158, 11, 0.28);
+      background: rgba(245, 158, 11, 0.3);
       border-color: #fbbf24;
-      transform: translateY(-1px);
     }
 
     .hud-btn.active {
@@ -135,14 +128,14 @@
     .hud-code-pill {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(9, 24, 28, 0.85);
+      gap: 5px;
+      background: rgba(8, 22, 26, 0.88);
       border: 2px solid #f59e0b;
-      padding: 5px 12px;
-      border-radius: 14px;
-      font-family: 'Fredoka', sans-serif;
+      padding: 4px 10px;
+      border-radius: 13px;
+      font-family: 'Rubik', sans-serif;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       color: #fde68a;
     }
 
@@ -150,13 +143,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 30px;
-      border-radius: 8px;
+      width: 26px;
+      height: 28px;
+      border-radius: 7px;
       background: rgba(255, 255, 255, 0.12);
-      border: 1.5px dashed rgba(253, 230, 138, 0.5);
+      border: 1.5px dashed rgba(253, 230, 138, 0.55);
       color: #fde68a;
-      font-size: 1.05rem;
+      font-size: 1rem;
       transition: all 0.25s ease;
     }
 
@@ -165,17 +158,18 @@
       border: 1.5px solid #bbf7d0;
       color: #ffffff;
       transform: scale(1.08);
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.65);
     }
 
     /* =========================================================
-       HLAVNÍ SCÉNA A POZADÍ
+       HLAVNÍ SCÉNA S PLNĚ VIDITELNÝM POZADÍM
        ========================================================= */
     .stage-wrapper {
       position: relative;
       flex: 1;
       width: 100%;
-      padding: 84px 16px 96px;
+      min-height: 100vh;
+      padding: 68px 16px 84px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -186,68 +180,46 @@
       transition: background-image 0.45s ease;
     }
 
-    .stage-overlay {
+    /* Jen lehká viněta po okrajích, aby uprostřed svítila ilustrace mlýna */
+    .stage-vignette {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(15, 36, 41, 0.42) 0%, rgba(10, 24, 28, 0.78) 100%);
+      background: radial-gradient(circle at center, rgba(12, 28, 32, 0.12) 0%, rgba(10, 22, 26, 0.52) 100%);
       pointer-events: none;
       z-index: 1;
-    }
-
-    /* Plovoucí světlušky / kapky pro pohádkovou atmosféru */
-    .fireflies {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      overflow: hidden;
-    }
-
-    .firefly {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #fde047;
-      box-shadow: 0 0 12px 3px rgba(253, 224, 71, 0.75);
-      opacity: 0.7;
-      animation: floatFirefly 9s infinite ease-in-out;
-    }
-
-    @keyframes floatFirefly {
-      0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.25; }
-      50% { transform: translate(24px, -36px) scale(1.25); opacity: 0.85; }
     }
 
     .content-container {
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 1020px;
+      max-width: 820px;
     }
 
     /* =========================================================
-       KARTY A TLAČÍTKA (STORYBOOK STYL)
+       KOMPAKTNÍ POLOPRŮHLEDNÉ KARTY A TLAČÍTKA
        ========================================================= */
-    .story-card {
-      background: var(--parchment);
+    .glass-panel {
+      background: var(--glass-card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 3px solid var(--border-wood);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      padding: 26px 28px;
+      border-radius: 22px;
+      box-shadow: var(--shadow-float);
+      padding: 20px 24px;
       position: relative;
     }
 
     .btn-primary {
       background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
       color: #ffffff;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      padding: 13px 26px;
-      border-radius: 16px;
-      border: 2.5px solid #fef3c7;
-      box-shadow: 0 5px 0 var(--primary-shadow), 0 8px 18px rgba(0, 0, 0, 0.25);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      padding: 11px 24px;
+      border-radius: 15px;
+      border: 2px solid #fef3c7;
+      box-shadow: 0 4px 0 var(--primary-shadow), 0 6px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -257,23 +229,22 @@
     .btn-primary:hover:not(:disabled) {
       filter: brightness(1.06);
       transform: translateY(-2px);
-      box-shadow: 0 7px 0 var(--primary-shadow), 0 12px 22px rgba(0, 0, 0, 0.3);
     }
 
     .btn-primary:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 var(--primary-shadow);
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--primary-shadow);
     }
 
     .btn-secondary {
-      background: #fffbeb;
+      background: rgba(255, 251, 235, 0.94);
       color: var(--text-dark);
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      padding: 10px 20px;
-      border-radius: 14px;
+      padding: 8px 16px;
+      border-radius: 13px;
       border: 2px solid var(--border-wood);
-      box-shadow: 0 3px 0 #b08968;
+      box-shadow: 0 3px 0 #9c6b3e;
       transition: all 0.14s ease;
       display: inline-flex;
       align-items: center;
@@ -285,29 +256,24 @@
       transform: translateY(-1px);
     }
 
-    .btn-secondary:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #b08968;
-    }
-
     .badge-pill {
       display: inline-block;
       background: #fef3c7;
       color: #92400e;
       border: 1.5px solid #f59e0b;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 0.88rem;
-      padding: 4px 14px;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 12px;
       border-radius: 999px;
     }
 
     .feedback-banner {
-      min-height: 44px;
-      border-radius: 14px;
-      padding: 10px 16px;
-      font-weight: 700;
-      font-size: 1.02rem;
+      min-height: 40px;
+      border-radius: 13px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.98rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -316,9 +282,9 @@
     }
 
     .feedback-neutral {
-      background: rgba(245, 158, 11, 0.12);
+      background: rgba(245, 158, 11, 0.14);
       color: #78350f;
-      border: 1.5px dashed rgba(217, 119, 6, 0.45);
+      border: 1.5px dashed rgba(217, 119, 6, 0.5);
     }
 
     .feedback-success {
@@ -335,14 +301,14 @@
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
       60% { transform: translateX(-5px); }
       80% { transform: translateX(5px); }
     }
 
     .shake {
-      animation: shake 0.4s ease-in-out;
+      animation: shake 0.38s ease-in-out;
     }
 
     /* =========================================================
@@ -352,214 +318,305 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: radial-gradient(circle at top, #1d4e56 0%, #0d2126 100%);
+      background: radial-gradient(circle at top, rgba(24, 62, 69, 0.92) 0%, rgba(11, 26, 30, 0.96) 100%);
+      backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
 
     .gate-card {
-      background: var(--parchment-solid);
+      background: #fffdf7;
       border: 4px solid var(--border-wood);
-      border-radius: 28px;
-      max-width: 470px;
+      border-radius: 26px;
+      max-width: 440px;
       width: 100%;
-      padding: 30px 28px;
+      padding: 26px 24px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
 
     .form-group {
       text-align: left;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .form-label {
       display: block;
-      font-family: 'Fredoka', sans-serif;
+      font-family: 'Rubik', sans-serif;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--text-dark);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .form-input {
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
+      padding: 10px 14px;
+      border-radius: 13px;
       border: 2.5px solid #b08968;
       background: #fffbeb;
       font-family: 'Nunito', sans-serif;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text-dark);
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .form-input:focus {
       outline: none;
       border-color: #d97706;
-      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
       background: #ffffff;
     }
 
     /* =========================================================
-       2. ÚVODNÍ OBRAZOVKA & ŠOTEK KAZIŠUK
+       2. ÚVODNÍ OBRAZOVKA & SKŘÍTEK POPLETA
        ========================================================= */
     .villain-box {
       display: flex;
       align-items: center;
-      gap: 18px;
-      background: linear-gradient(135deg, #2b1d38 0%, #432854 100%);
-      border: 3px solid #a855f7;
-      border-radius: 20px;
-      padding: 16px 20px;
+      gap: 16px;
+      background: linear-gradient(135deg, #2d1e3e 0%, #482b5c 100%);
+      border: 3px solid #c084fc;
+      border-radius: 18px;
+      padding: 14px 18px;
       color: #f3e8ff;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 25px rgba(28, 12, 43, 0.45);
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(24, 10, 38, 0.35);
     }
 
     .villain-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #6b21a8;
+      border: 2.5px solid #e9d5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       3. INTERAKTIVNÍ MAPA MLÝNA (BEZ BÍLÉHO RÁMEČKU PŘES MAPU!)
+       ========================================================= */
+    .map-stage-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .map-floating-title {
+      background: rgba(255, 251, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border: 3px solid var(--border-wood);
+      border-radius: 999px;
+      padding: 8px 24px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .map-interactive-canvas {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 440px;
+      border-radius: 24px;
+      border: 4px solid #6e4119;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      background-image: url('mlyn_mapa.jpg');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    /* Plovoucí body přímo na ilustraci mapy – žádný velký bílý box! */
+    .map-hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      z-index: 15;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .map-hotspot:hover {
+      transform: translate(-50%, -54%) scale(1.08);
+      z-index: 25;
+    }
+
+    .hotspot-medallion {
+      position: relative;
       width: 74px;
       height: 74px;
       border-radius: 50%;
-      background: #581c87;
-      border: 3px solid #d8b4fe;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #fef3c7 100%);
+      border: 4px solid #92400e;
+      outline: 3px solid #facc15;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48), 0 0 0 6px rgba(250, 204, 21, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.4rem;
-      flex-shrink: 0;
+      padding: 7px;
+      animation: pulseGlow 2.8s infinite ease-in-out;
+    }
+
+    .map-hotspot.done .hotspot-medallion {
+      border-color: #15803d;
+      outline-color: #86efac;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #dcfce7 100%);
+      animation: none;
+    }
+
+    .map-hotspot.chest-spot .hotspot-medallion {
+      width: 82px;
+      height: 82px;
+      border-color: #b45309;
+      outline-color: #fde047;
+      background: radial-gradient(circle at 30% 30%, #fef9c3 0%, #f59e0b 100%);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48), 0 0 0 4px rgba(250, 204, 21, 0.25); }
+      50% { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52), 0 0 0 11px rgba(250, 204, 21, 0.06); }
+    }
+
+    .hotspot-medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      /* Zajistí krásné splynutí ikonek na bílém pozadí */
+      mix-blend-mode: multiply;
+    }
+
+    .hotspot-number-pin {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #d97706;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .map-hotspot.done .hotspot-number-pin {
+      background: #16a34a;
+    }
+
+    .hotspot-tag {
+      background: rgba(24, 15, 8, 0.86);
+      color: #fffbeb;
+      border: 1.5px solid #fbbf24;
+      border-radius: 10px;
+      padding: 3px 10px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .map-hotspot.done .hotspot-tag {
+      background: rgba(20, 83, 45, 0.92);
+      border-color: #86efac;
     }
 
     /* =========================================================
-       3. INTERAKTIVNÍ MAPA MLÝNA
+       STANOVIŠTĚ 1: SKUTEČNÁ OVÁLNÁ ZRCADLA U MLÝNSKÉHO KOLA
        ========================================================= */
-    .map-board {
+    .mirrors-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 36px;
+      margin: 18px auto 16px;
+      flex-wrap: wrap;
+    }
+
+    .ornate-mirror {
+      width: 215px;
+      height: 265px;
+      border-radius: 50% 50% 48% 48% / 54% 54% 46% 46%;
+      background:
+        radial-gradient(ellipse at 32% 24%, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.88) 38%, rgba(125, 211, 252, 0.82) 75%, rgba(56, 189, 248, 0.9) 100%);
+      border: 11px solid #9a6125;
+      outline: 4px solid #facc15;
+      box-shadow:
+        inset 0 0 0 4px #fde047,
+        inset 0 12px 28px rgba(255, 255, 255, 0.95),
+        inset 0 -14px 24px rgba(3, 105, 161, 0.35),
+        0 16px 32px rgba(0, 0, 0, 0.38);
       position: relative;
-      width: 100%;
-      border-radius: 20px;
       overflow: hidden;
-      border: 4px solid var(--border-wood);
-      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35), 0 12px 30px rgba(0, 0, 0, 0.35);
-      background-color: #2b4c3f;
-      background-size: cover;
-      background-position: center;
-      min-height: 410px;
-      padding: 20px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .map-grid {
-      position: relative;
-      z-index: 5;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin: auto 0;
-    }
-
-    .map-node {
-      background: rgba(255, 253, 247, 0.94);
-      backdrop-filter: blur(6px);
-      border: 3px solid var(--border-wood);
-      border-radius: 18px;
-      padding: 14px 16px;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .map-node:hover {
-      transform: translateY(-4px) scale(1.015);
-      border-color: #f59e0b;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
-    }
-
-    .map-node.done {
-      border-color: #16a34a;
-      background: rgba(240, 253, 244, 0.96);
-    }
-
-    .map-node.chest-node {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      border-color: #d97706;
-    }
-
-    .node-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: #d97706;
-      color: #fff;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 3px 0 #78350f;
+      padding: 16px;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
     }
 
-    .map-node.done .node-badge {
-      background: #16a34a;
-      box-shadow: 0 3px 0 #14532d;
-    }
-
-    /* =========================================================
-       STANOVIŠTĚ 1: ZRCADLOVÁ SÍŇ
-       ========================================================= */
-    .mirrors-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      max-width: 640px;
-      margin: 22px auto;
-    }
-
-    .mirror-card {
-      background: radial-gradient(ellipse at 30% 25%, #f0f9ff 0%, #bae6fd 52%, #7dd3fc 90%, #38bdf8 100%);
-      border: 8px solid #92400e;
-      outline: 3px solid #fbbf24;
-      border-radius: 44px;
-      padding: 34px 18px;
-      text-align: center;
-      box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.9), 0 12px 24px rgba(0, 0, 0, 0.25);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .mirror-card::before {
+    /* Šikmý odlesk zrcadlového skla */
+    .ornate-mirror::before {
       content: "";
       position: absolute;
-      top: -40%;
-      left: -50%;
-      width: 45%;
-      height: 190%;
-      background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
-      transform: rotate(24deg);
+      top: -25%;
+      left: -45%;
+      width: 48%;
+      height: 160%;
+      background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.68) 50%, rgba(255,255,255,0) 100%);
+      transform: rotate(25deg);
+      pointer-events: none;
+      transition: transform 0.4s ease;
+    }
+
+    /* Ozdobný korunkový vršek rámu zrcadla */
+    .ornate-mirror::after {
+      content: "⚜️";
+      position: absolute;
+      top: 8px;
+      font-size: 1.15rem;
+      opacity: 0.85;
       pointer-events: none;
     }
 
-    .mirror-card:hover {
-      transform: scale(1.04) translateY(-3px);
-      box-shadow: inset 0 0 28px #ffffff, 0 16px 30px rgba(2, 132, 199, 0.35);
+    .ornate-mirror:hover {
+      transform: scale(1.06) translateY(-4px);
+      box-shadow:
+        inset 0 0 0 4px #fef08a,
+        inset 0 14px 30px #ffffff,
+        0 20px 38px rgba(14, 165, 233, 0.45);
     }
 
-    .mirror-word {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
+    .ornate-mirror:hover::before {
+      transform: rotate(25deg) translateX(40px);
+    }
+
+    .mirror-word-text {
+      font-family: 'Rubik', sans-serif;
+      font-size: 2.05rem;
+      font-weight: 800;
       color: #0c4a6e;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+      position: relative;
+      z-index: 2;
     }
 
     /* =========================================================
@@ -569,29 +626,29 @@
       background: linear-gradient(135deg, #78350f 0%, #451a03 100%);
       color: #fef3c7;
       border: 3px solid #f59e0b;
-      border-radius: 18px;
-      padding: 16px 20px;
+      border-radius: 16px;
+      padding: 12px 16px;
       text-align: center;
-      margin: 16px auto 20px;
-      max-width: 540px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      margin: 12px auto 14px;
+      max-width: 520px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
     }
 
     .chest-slots {
       display: flex;
       justify-content: center;
-      gap: 10px;
-      margin-top: 10px;
+      gap: 8px;
+      margin-top: 8px;
       flex-wrap: wrap;
     }
 
     .chest-slot-pill {
-      padding: 6px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
       border: 1.5px dashed #fbbf24;
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-weight: 800;
+      font-size: 0.9rem;
       color: #fde68a;
     }
 
@@ -603,20 +660,20 @@
 
     .word-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 12px;
-      margin: 18px 0;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
     }
 
     .word-tile {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.95);
       border: 2.5px solid var(--border-wood);
-      border-radius: 16px;
-      padding: 15px 12px;
-      font-size: 1.25rem;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--text-dark);
-      box-shadow: 0 4px 0 #b08968;
+      box-shadow: 0 3px 0 #9c6b3e;
       transition: all 0.14s ease;
     }
 
@@ -629,74 +686,44 @@
     .word-tile:disabled {
       opacity: 0.35;
       cursor: default;
-      transform: none;
       box-shadow: none;
     }
 
     /* =========================================================
-       STANOVIŠTĚ 3: BLUDIŠTĚ MEZI PYTLI MOUKY
+       STANOVIŠTĚ 3: SKUTEČNÝ 2D LABYRINT MEZI PYTLI MOUKY
        ========================================================= */
-    .maze-track {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      background: #fef3c7;
-      border: 2px solid #d97706;
+    .labyrinth-board {
+      background: #e9d5a7;
+      border: 3px solid #78350f;
       border-radius: 18px;
-      padding: 12px 14px;
-      margin: 16px 0 22px;
-      overflow-x: auto;
+      padding: 10px;
+      margin: 12px auto 14px;
+      box-shadow: inset 0 0 18px rgba(92, 53, 20, 0.28);
     }
 
-    .maze-step {
-      flex: 1;
-      min-width: 44px;
-      height: 50px;
-      border-radius: 12px;
-      background: #fffbeb;
-      border: 2px solid #d97706;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: #92400e;
-      transition: all 0.25s ease;
-    }
-
-    .maze-step.passed {
-      background: #16a34a;
-      border-color: #14532d;
-      color: #fff;
-    }
-
-    .maze-step.current {
-      background: #f59e0b;
-      border-color: #78350f;
-      color: #fff;
-      transform: scale(1.08);
-      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.45);
+    .labyrinth-svg {
+      width: 100%;
+      height: auto;
+      max-height: 215px;
+      display: block;
     }
 
     .letter-choices {
       display: flex;
       justify-content: center;
-      gap: 20px;
-      margin: 20px 0;
+      gap: 18px;
+      margin: 14px 0;
     }
 
     .letter-btn {
-      width: 110px;
-      height: 86px;
-      border-radius: 20px;
+      width: 96px;
+      height: 70px;
+      border-radius: 18px;
       background: linear-gradient(180deg, #ffffff 0%, #fef3c7 100%);
       border: 3px solid var(--border-wood);
-      box-shadow: 0 5px 0 #78350f;
-      font-size: 2.4rem;
-      font-weight: 700;
+      box-shadow: 0 4px 0 #78350f;
+      font-size: 2.1rem;
+      font-weight: 800;
       color: var(--text-dark);
       transition: all 0.14s ease;
     }
@@ -704,44 +731,44 @@
     .letter-btn:hover {
       background: #fde68a;
       border-color: #d97706;
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
 
     /* =========================================================
-       STANOVIŠTĚ 4: MLYNÁŘOVA ÚČETNÍ KNIHA (DETEKTIVNÍ LUPA)
+       STANOVIŠTĚ 4: MLYNÁŘOVA ÚČETNÍ KNIHA (KRÁTKÝ TEXT PRO 3. TŘÍDU)
        ========================================================= */
     .ledger-book {
-      background: linear-gradient(to right, #fdf6e2 0%, #f7e9c6 49%, #e6d2a4 50%, #f7e9c6 51%, #fdf6e2 100%);
+      background: linear-gradient(to right, #fdf6e2 0%, #f7e9c6 49%, #e2cb98 50%, #f7e9c6 51%, #fdf6e2 100%);
       border: 4px solid #6e421e;
-      border-radius: 20px;
-      padding: 24px 26px;
-      margin: 18px 0;
-      box-shadow: inset 0 0 24px rgba(139, 90, 43, 0.2), 0 10px 24px rgba(0, 0, 0, 0.2);
-      font-size: 1.32rem;
-      line-height: 2.15;
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin: 14px 0;
+      box-shadow: inset 0 0 20px rgba(139, 90, 43, 0.2);
+      font-size: 1.35rem;
+      line-height: 2.1;
       color: #2c1a0e;
     }
 
     .ledger-word {
       display: inline-block;
       padding: 1px 6px;
-      margin: 1px 1px;
+      margin: 1px;
       border-radius: 8px;
       cursor: zoom-in;
       border: 2px solid transparent;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
 
     .ledger-word:hover {
-      background: rgba(245, 158, 11, 0.24);
-      border-color: rgba(217, 119, 6, 0.5);
+      background: rgba(245, 158, 11, 0.25);
+      border-color: rgba(217, 119, 6, 0.55);
       transform: scale(1.06);
     }
 
     .ledger-word.selected {
       background: #fef08a;
       border-color: #d97706;
-      font-weight: 800;
+      font-weight: 900;
       box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35);
     }
 
@@ -749,7 +776,7 @@
       background: #dcfce7;
       border-color: #16a34a;
       color: #14532d;
-      font-weight: 800;
+      font-weight: 900;
       cursor: default;
     }
 
@@ -760,99 +787,54 @@
     }
 
     /* =========================================================
-       STANOVIŠTĚ 5: MOUČNÁ VÁHA V MLÝNICI
+       STANOVIŠTĚ 5: KOMPAKTNÍ MOSAZNÁ VÁHA V MLÝNICI
        ========================================================= */
-    .scale-arena {
-      background: #fef9ec;
-      border: 2.5px solid #d97706;
-      border-radius: 20px;
-      padding: 20px 16px 26px;
-      margin: 16px 0;
-      text-align: center;
-    }
-
-    .scale-beam-wrapper {
-      position: relative;
-      max-width: 520px;
-      margin: 14px auto 0;
-      padding-top: 24px;
-    }
-
-    .scale-beam {
-      height: 10px;
-      background: linear-gradient(90deg, #78350f, #b45309, #78350f);
-      border-radius: 999px;
-      position: relative;
-      transform: rotate(-7deg);
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    .scale-compact-box {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 250, 235, 0.92);
+      border: 2.5px solid #d97706;
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin: 10px 0 12px;
     }
 
-    .scale-beam.balanced {
-      transform: rotate(0deg);
-    }
-
-    .scale-pan {
-      width: 44%;
-      margin-top: 10px;
-      background: #ffffff;
-      border: 2.5px solid #92400e;
-      border-radius: 16px;
-      padding: 12px 10px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
-      transform: rotate(7deg);
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s;
-    }
-
-    .scale-beam.balanced .scale-pan {
-      transform: rotate(0deg);
-    }
-
-    .scale-pan.right-filled {
-      background: #dcfce7;
-      border-color: #16a34a;
-    }
-
-    .scale-pillar {
-      width: 18px;
-      height: 54px;
-      background: #78350f;
-      margin: -4px auto 0;
-      border-radius: 0 0 8px 8px;
-    }
-
-    .scale-base {
-      width: 130px;
-      height: 14px;
-      background: #451a03;
-      margin: 0 auto;
-      border-radius: 999px;
+    .riddle-pill {
+      background: #fffbeb;
+      border: 2px solid #92400e;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #2a180b;
+      text-align: center;
+      width: 100%;
+      margin-bottom: 6px;
     }
 
     .weights-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      max-width: 600px;
-      margin: 18px auto 12px;
+      gap: 12px;
+      width: 100%;
+      margin: 10px 0 12px;
     }
 
     .weight-btn {
-      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
-      border: 3px solid #92400e;
-      border-radius: 18px;
-      padding: 14px 10px;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text-dark);
+      background: linear-gradient(180deg, #fef9c3 0%, #f59e0b 100%);
+      border: 3px solid #78350f;
+      border-radius: 16px;
+      padding: 11px 10px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #2a180b;
       box-shadow: 0 4px 0 #78350f;
       transition: all 0.14s ease;
     }
 
     .weight-btn:hover {
-      background: #fcd34d;
+      filter: brightness(1.06);
       transform: translateY(-2px);
     }
 
@@ -861,55 +843,55 @@
        ========================================================= */
     .klapac-dock {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
+      bottom: 14px;
+      right: 14px;
       z-index: 95;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 10px;
+      gap: 8px;
     }
 
     .klapac-bubble {
       background: #fffdf7;
       border: 3px solid #15803d;
-      border-radius: 22px;
-      padding: 16px 18px;
-      max-width: 340px;
-      width: calc(100vw - 36px);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      border-radius: 20px;
+      padding: 14px 16px;
+      max-width: 330px;
+      width: calc(100vw - 28px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
       color: var(--text-dark);
-      font-size: 0.98rem;
-      animation: popIn 0.2s ease-out;
+      font-size: 0.95rem;
+      animation: popIn 0.18s ease-out;
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      from { opacity: 0; transform: translateY(8px) scale(0.95); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .klapac-trigger {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
       color: #ffffff;
-      border: 3px solid #bbf7d0;
+      border: 2.5px solid #bbf7d0;
       border-radius: 999px;
-      padding: 6px 18px 6px 6px;
-      font-size: 1.02rem;
+      padding: 5px 16px 5px 5px;
+      font-size: 0.98rem;
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
       transition: transform 0.15s ease;
     }
 
     .klapac-trigger:hover {
-      transform: scale(1.05);
+      transform: scale(1.04);
     }
 
     .klapac-avatar-circle {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: #ecfdf5;
       border: 2px solid #ffffff;
@@ -927,58 +909,72 @@
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin: 22px 0;
+      margin: 18px 0;
     }
 
     .padlock-digit {
-      width: 56px;
-      height: 68px;
-      border-radius: 16px;
+      width: 54px;
+      height: 64px;
+      border-radius: 15px;
       border: 3px solid #d97706;
       background: #fffbeb;
       text-align: center;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
       color: var(--text-dark);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12);
     }
 
     .padlock-digit:focus {
       outline: none;
       border-color: #16a34a;
-      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.25);
       background: #ffffff;
     }
 
     .diploma-sheet {
       background: linear-gradient(145deg, #fffef9 0%, #fdf3d7 100%);
       border: 6px double #8c5828;
-      border-radius: 26px;
-      padding: 32px 28px;
+      border-radius: 24px;
+      padding: 28px 24px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
     }
 
     .hidden {
       display: none !important;
     }
 
-    @media (max-width: 640px) {
-      .mirrors-row {
-        grid-template-columns: 1fr;
+    @media (max-width: 720px) {
+      .map-interactive-canvas {
+        aspect-ratio: auto;
+        min-height: 480px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
         gap: 14px;
+        padding: 18px 12px;
+        align-content: center;
+      }
+      .map-hotspot {
+        position: relative;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+      }
+      .map-hotspot:hover {
+        transform: scale(1.04) !important;
+      }
+      .ornate-mirror {
+        width: 155px;
+        height: 195px;
+      }
+      .mirror-word-text {
+        font-size: 1.55rem;
+      }
+      .word-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
       .weights-row {
         grid-template-columns: 1fr;
-      }
-      .story-card {
-        padding: 18px 16px;
-      }
-      .padlock-digit {
-        width: 46px;
-        height: 58px;
-        font-size: 1.6rem;
       }
       .hud-brand span.brand-text {
         display: none;
@@ -986,20 +982,10 @@
     }
 
     @media print {
-      body {
-        background: #ffffff !important;
-      }
-      .hud-bar, .klapac-dock, .stage-overlay, .fireflies, .no-print {
-        display: none !important;
-      }
-      .stage-wrapper {
-        padding: 0 !important;
-        background: none !important;
-      }
-      .diploma-sheet {
-        box-shadow: none !important;
-        border: 6px double #8c5828 !important;
-      }
+      body { background: #ffffff !important; }
+      .hud-bar, .klapac-dock, .stage-vignette, .no-print { display: none !important; }
+      .stage-wrapper { padding: 0 !important; background: none !important; }
+      .diploma-sheet { box-shadow: none !important; border: 6px double #8c5828 !important; }
     }
   </style>
 </head>
@@ -1010,9 +996,9 @@
        ========================================================= -->
   <div id="entry-gate" class="gate-backdrop">
     <div class="gate-card">
-      <div style="font-size: 3rem; margin-bottom: 6px;">🌊</div>
-      <h1 style="font-size: 1.9rem; color: #2c1a0e; margin-bottom: 6px;">Vstup do hry</h1>
-      <p style="color: #5c4028; font-size: 1rem; margin-bottom: 20px;">
+      <div style="font-size: 2.8rem; margin-bottom: 4px;">🌊</div>
+      <h1 style="font-size: 1.8rem; color: #2a180b; margin-bottom: 6px;">Vstup do hry</h1>
+      <p style="color: #5c3d24; font-size: 0.98rem; margin-bottom: 18px;">
         Zadej své jméno a kód třídy od paní učitelky.
       </p>
 
@@ -1026,7 +1012,7 @@
         <input id="gate-class" class="form-input" type="text" maxlength="20" placeholder="Např. 3.A nebo MLYN3" onkeydown="if(event.key==='Enter') unlockEntryGate()" />
       </div>
 
-      <p id="gate-error" class="hidden" style="color: #dc2626; font-weight: 700; font-size: 0.92rem; margin-bottom: 12px;">
+      <p id="gate-error" class="hidden" style="color: #dc2626; font-weight: 800; font-size: 0.9rem; margin-bottom: 10px;">
         Prosím vyplň své jméno i kód třídy!
       </p>
 
@@ -1034,7 +1020,7 @@
         Odemknout hru 🔑
       </button>
 
-      <button class="btn-secondary" style="width: 100%; justify-content: center; margin-top: 10px; font-size: 0.92rem;" onclick="quickDemoStart()">
+      <button class="btn-secondary" style="width: 100%; justify-content: center; margin-top: 10px; font-size: 0.9rem;" onclick="quickDemoStart()">
         Vyzkoušet hru bez kódu (ukázka)
       </button>
     </div>
@@ -1046,7 +1032,7 @@
   <header id="hud-bar" class="hud-bar hidden">
     <div class="hud-inner">
       <div class="hud-brand">
-        <span style="font-size: 1.45rem;">🌊</span>
+        <span style="font-size: 1.35rem;">🌊</span>
         <span class="brand-text">Tajemství vodního mlýna</span>
       </div>
 
@@ -1067,410 +1053,351 @@
     </div>
   </header>
 
-  <!-- ATMOSFÉRICKÉ POZADÍ A SVĚTLUŠKY -->
-  <div class="stage-overlay"></div>
-  <div class="fireflies" aria-hidden="true">
-    <div class="firefly" style="top: 18%; left: 12%; animation-delay: 0s;"></div>
-    <div class="firefly" style="top: 72%; left: 18%; animation-delay: 2.1s;"></div>
-    <div class="firefly" style="top: 30%; left: 82%; animation-delay: 1.4s;"></div>
-    <div class="firefly" style="top: 66%; left: 76%; animation-delay: 3.6s;"></div>
-    <div class="firefly" style="top: 48%; left: 48%; animation-delay: 4.8s;"></div>
-  </div>
+  <div class="stage-vignette"></div>
 
   <!-- =========================================================
        HLAVNÍ HERNÍ SCÉNA
        ========================================================= -->
   <main id="stage-wrapper" class="stage-wrapper">
-    <div class="content-container">
 
-      <!-- -------------------------------------------------------
-           OBRAZOVKA: ÚVOD
-           ------------------------------------------------------- -->
-      <section id="view-intro" class="story-card">
-        <div class="villain-box">
-          <div class="villain-avatar">😈</div>
-          <div>
-            <div style="font-family: 'Fredoka', sans-serif; font-weight: 700; color: #e9d5ff; font-size: 1.05rem; margin-bottom: 4px;">
-              Skřítek Kazišuk:
-            </div>
-            <p style="font-size: 1.02rem; line-height: 1.45;">
-              „Hahaha! Vzácné mlýnské kolo jsem zastavil a klíč zamkl na pět čísel! Všechna I a Y po L se teď popletou a nikdi mě nechitíte!“
-            </p>
+    <!-- -------------------------------------------------------
+         OBRAZOVKA: ÚVOD
+         ------------------------------------------------------- -->
+    <section id="view-intro" class="content-container glass-panel">
+      <div class="villain-box">
+        <div class="villain-avatar">🧙‍♂️</div>
+        <div>
+          <div style="font-family: 'Rubik', sans-serif; font-weight: 700; color: #e9d5ff; font-size: 1.02rem; margin-bottom: 3px;">
+            Skřítek Popleta:
           </div>
-        </div>
-
-        <div style="text-align: center; max-width: 720px; margin: 0 auto;">
-          <span class="badge-pill" style="margin-bottom: 10px;">Český jazyk • 3. třída • Vyjmenovaná slova po L</span>
-          <h1 style="font-size: 2.25rem; color: #2c1a0e; margin-bottom: 12px;">
-            🌊 Tajemství starého vodního mlýna
-          </h1>
-          <p style="font-size: 1.12rem; color: #4a321e; margin-bottom: 14px;">
-            Vítej ve starém vodním mlýně, <strong id="intro-player-label" style="color: #15803d;">detektive</strong>! Zlomyslný skřítek Kazišuk zastavil mlýnské kolo a hlavní klíč zamkl do truhly na <strong>pěticiferný kód</strong>.
+          <p style="font-size: 1rem; line-height: 1.42;">
+            „Hihihi! Vzácné mlýnské kolo jsem zastavil a klíč zamkl na pět čísel! Všechna I a Y po L se teď ve mlýně popletou!“
           </p>
-          <p style="font-size: 1.05rem; color: #5c4028; margin-bottom: 24px;">
-            Prozkoumej všech <strong>5 stanovišť na mapě mlýna</strong>, vyřeš úkoly na vyjmenovaná slova po <strong>L</strong> a získej pět číslic. Pokud si nebudeš vědět rady, kdykoliv ti pomůže <strong>vodník Klapač</strong> v pravém dolním rohu!
-          </p>
-
-          <button class="btn-primary" style="font-size: 1.25rem; padding: 15px 34px;" onclick="navigateTo('map')">
-            Otevřít mapu mlýna ➔
-          </button>
         </div>
-      </section>
+      </div>
 
-      <!-- -------------------------------------------------------
-           OBRAZOVKA: MAPA MLÝNA
-           ------------------------------------------------------- -->
-      <section id="view-map" class="story-card hidden">
-        <div style="text-align: center; margin-bottom: 16px;">
-          <span class="badge-pill">Mapa starého mlýna</span>
-          <h2 style="font-size: 1.85rem; color: #2c1a0e; margin-top: 6px;">
-            Vyber si stanoviště nebo truhlu na mapě mlýna
-          </h2>
-        </div>
-
-        <div id="map-board" class="map-board">
-          <!-- Vektorová ilustrace mlýna (zobrazí se automaticky, pokud chybí mlyn_mapa.jpg) -->
-          <svg id="map-fallback-svg" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;">
-            <defs>
-              <linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#7dd3fc"/>
-                <stop offset="100%" stop-color="#fef3c7"/>
-              </linearGradient>
-              <linearGradient id="mWater" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0ea5e9"/>
-                <stop offset="100%" stop-color="#0369a1"/>
-              </linearGradient>
-            </defs>
-            <rect width="1000" height="520" fill="url(#mSky)"/>
-            <ellipse cx="250" cy="460" rx="480" ry="180" fill="#4d7c0f"/>
-            <ellipse cx="780" cy="470" rx="460" ry="180" fill="#3f6212"/>
-            <path d="M0,340 Q260,310 380,410 T760,520 L0,520 Z" fill="url(#mWater)"/>
-            <rect x="360" y="160" width="300" height="200" rx="10" fill="#78350f" stroke="#451a03" stroke-width="5"/>
-            <polygon points="330,170 510,55 690,170" fill="#991b1b" stroke="#450a0a" stroke-width="5"/>
-            <circle cx="350" cy="300" r="70" fill="none" stroke="#451a03" stroke-width="12"/>
-            <circle cx="350" cy="300" r="44" fill="none" stroke="#92400e" stroke-width="7"/>
-          </svg>
-
-          <div class="map-grid">
-            <!-- 1. Zrcadlová síň -->
-            <button class="map-node" id="map-card-0" onclick="openStation(1)">
-              <div class="node-badge" id="map-badge-0">1</div>
-              <div>
-                <div style="font-size: 0.8rem; font-weight: 800; color: #b45309; text-transform: uppercase;">1. stanoviště</div>
-                <div style="font-family: 'Fredoka', sans-serif; font-size: 1.15rem; font-weight: 700; color: #2c1a0e;">🪞 Zrcadlová síň</div>
-                <div id="map-sub-0" style="font-size: 0.88rem; color: #5c4028; font-weight: 700;">U mlýnského kola</div>
-              </div>
-            </button>
-
-            <!-- 2. Půda s 5 truhličkami -->
-            <button class="map-node" id="map-card-1" onclick="openStation(2)">
-              <div class="node-badge" id="map-badge-1">2</div>
-              <div>
-                <div style="font-size: 0.8rem; font-weight: 800; color: #b45309; text-transform: uppercase;">2. stanoviště</div>
-                <div style="font-family: 'Fredoka', sans-serif; font-size: 1.15rem; font-weight: 700; color: #2c1a0e;">🧰 Půda s truhličkami</div>
-                <div id="map-sub-1" style="font-size: 0.88rem; color: #5c4028; font-weight: 700;">Třídění příbuzných slov</div>
-              </div>
-            </button>
-
-            <!-- 3. Bludiště mezi pytli mouky -->
-            <button class="map-node" id="map-card-2" onclick="openStation(3)">
-              <div class="node-badge" id="map-badge-2">3</div>
-              <div>
-                <div style="font-size: 0.8rem; font-weight: 800; color: #b45309; text-transform: uppercase;">3. stanoviště</div>
-                <div style="font-family: 'Fredoka', sans-serif; font-size: 1.15rem; font-weight: 700; color: #2c1a0e;">🌾 Bludiště mezi pytli</div>
-                <div id="map-sub-2" style="font-size: 0.88rem; color: #5c4028; font-weight: 700;">8 kroků příběhem</div>
-              </div>
-            </button>
-
-            <!-- 4. Mlynářova účetní kniha -->
-            <button class="map-node" id="map-card-3" onclick="openStation(4)">
-              <div class="node-badge" id="map-badge-3">4</div>
-              <div>
-                <div style="font-size: 0.8rem; font-weight: 800; color: #b45309; text-transform: uppercase;">4. stanoviště</div>
-                <div style="font-family: 'Fredoka', sans-serif; font-size: 1.15rem; font-weight: 700; color: #2c1a0e;">🔍 Detektivní lupa</div>
-                <div id="map-sub-3" style="font-size: 0.88rem; color: #5c4028; font-weight: 700;">Mlynářova účetní kniha</div>
-              </div>
-            </button>
-
-            <!-- 5. Moučná váha v mlýnici -->
-            <button class="map-node" id="map-card-4" onclick="openStation(5)">
-              <div class="node-badge" id="map-badge-4">5</div>
-              <div>
-                <div style="font-size: 0.8rem; font-weight: 800; color: #b45309; text-transform: uppercase;">5. stanoviště</div>
-                <div style="font-family: 'Fredoka', sans-serif; font-size: 1.15rem; font-weight: 700; color: #2c1a0e;">⚖️ Moučná váha</div>
-                <div id="map-sub-4" style="font-size: 0.88rem; color: #5c4028; font-weight: 700;">Hádanky v mlýnici</div>
-              </div>
-            </button>
-
-            <!-- FINÁLE: Truhla s mlýnským klíčem -->
-            <button class="map-node chest-node" onclick="navigateTo('chest')">
-              <div class="node-badge" style="background: #92400e;">🔐</div>
-              <div>
-                <div style="font-size: 0.8rem; font-weight: 800; color: #92400e; text-transform: uppercase;">Finále</div>
-                <div style="font-family: 'Fredoka', sans-serif; font-size: 1.15rem; font-weight: 700; color: #2c1a0e;">🗝️ Truhla s klíčem</div>
-                <div style="font-size: 0.88rem; color: #78350f; font-weight: 700;">Zadej 5 číslic kódu</div>
-              </div>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- -------------------------------------------------------
-           STANOVIŠTĚ 1: ZRCADLOVÁ SÍŇ U MLÝNSKÉHO KOLA (Číslice 6)
-           ------------------------------------------------------- -->
-      <section id="view-station-1" class="story-card hidden">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
-          <h2 id="s1-header" style="font-size: 1.65rem; color: #2c1a0e;">1. Zrcadlová síň (1/8)</h2>
-          <span class="badge-pill">Odměna: 1. číslice kódu</span>
-        </div>
-
-        <p style="font-size: 1.08rem; color: #4a321e; margin-bottom: 16px;">
-          Klikni na zrcadlo se slovem, které významem patří do věty. (Pokud si nejsi jistý/á významem slov, zeptej se <strong>vodníka Klapače</strong>!)
+      <div style="text-align: center; max-width: 680px; margin: 0 auto;">
+        <span class="badge-pill" style="margin-bottom: 8px;">Český jazyk • 3. třída • Vyjmenovaná slova po L</span>
+        <h1 style="font-size: 2.05rem; color: #2a180b; margin-bottom: 10px;">
+          🌊 Tajemství starého vodního mlýna
+        </h1>
+        <p style="font-size: 1.06rem; color: #4a321e; margin-bottom: 12px;">
+          Vítej ve starém vodním mlýně, <strong id="intro-player-label" style="color: #15803d;">detektive</strong>! Rozpustilý <strong>skřítek Popleta</strong> zastavil mlýnské kolo a hlavní klíč zamkl do truhly na <strong>pěticiferný kód</strong>.
+        </p>
+        <p style="font-size: 1rem; color: #5c3d24; margin-bottom: 20px;">
+          Klikni na všech <strong>5 stanovišť přímo na mapě mlýna</strong> a posbírej pět číslic. Kdykoliv ti rád poradí <strong>vodník Klapač</strong> v pravém dolním rohu!
         </p>
 
-        <div style="background: #fef5e1; border: 2px solid #d97706; border-radius: 18px; padding: 18px; text-align: center;">
-          <p id="s1-sentence" style="font-family: 'Fredoka', sans-serif; font-size: 1.45rem; font-weight: 600; color: #2c1a0e;"></p>
+        <button class="btn-primary" style="font-size: 1.18rem; padding: 13px 30px;" onclick="navigateTo('map')">
+          Otevřít mapu mlýna ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         OBRAZOVKA: MAPA MLÝNA (PLNĚ VIDITELNÝ OBRÁZEK BEZ RÁMEČKŮ)
+         ------------------------------------------------------- -->
+    <section id="view-map" class="map-stage-container hidden">
+      <div class="map-floating-title">
+        <h2 style="font-size: 1.45rem; color: #2a180b;">
+          🗺️ Klikni na stanoviště na mapě mlýna
+        </h2>
+      </div>
+
+      <div class="map-interactive-canvas">
+        <!-- 1. Zrcadlová síň u mlýnského kola (vlevo dole u kola) -->
+        <button class="map-hotspot" id="map-spot-0" style="top: 64%; left: 26%;" onclick="openStation(1)">
+          <div class="hotspot-medallion">
+            <img src="ikona_zrcadla.png" alt="Zrcadlová síň" onerror="this.outerHTML='<span style=&quot;font-size:2rem;&quot;>🪞</span>'" />
+            <span class="hotspot-number-pin" id="map-pin-0">1</span>
+          </div>
+          <span class="hotspot-tag" id="map-tag-0">1. Zrcadlová síň</span>
+        </button>
+
+        <!-- 2. Půda s 5 truhličkami (nahoře u vikýře půdy) -->
+        <button class="map-hotspot" id="map-spot-1" style="top: 25%; left: 53%;" onclick="openStation(2)">
+          <div class="hotspot-medallion">
+            <img src="ikona_truhlicky.png" alt="Půda s truhličkami" onerror="this.outerHTML='<span style=&quot;font-size:2rem;&quot;>🧰</span>'" />
+            <span class="hotspot-number-pin" id="map-pin-1">2</span>
+          </div>
+          <span class="hotspot-tag" id="map-tag-1">2. Půda s truhličkami</span>
+        </button>
+
+        <!-- 3. Bludiště mezi pytli mouky (vpravo nahoře u skladu s pytli) -->
+        <button class="map-hotspot" id="map-spot-2" style="top: 34%; left: 77%;" onclick="openStation(3)">
+          <div class="hotspot-medallion">
+            <img src="ikona_pytle.png" alt="Bludiště mezi pytli" onerror="this.outerHTML='<span style=&quot;font-size:2rem;&quot;>🌾</span>'" />
+            <span class="hotspot-number-pin" id="map-pin-2">3</span>
+          </div>
+          <span class="hotspot-tag" id="map-tag-2">3. Bludiště pytlů</span>
+        </button>
+
+        <!-- 4. Mlynářova účetní kniha (vpravo dole u pracovního okna) -->
+        <button class="map-hotspot" id="map-spot-3" style="top: 73%; left: 84%;" onclick="openStation(4)">
+          <div class="hotspot-medallion">
+            <img src="ikona_lupa.png" alt="Účetní kniha" onerror="this.outerHTML='<span style=&quot;font-size:2rem;&quot;>🔍</span>'" />
+            <span class="hotspot-number-pin" id="map-pin-3">4</span>
+          </div>
+          <span class="hotspot-tag" id="map-tag-3">4. Účetní kniha</span>
+        </button>
+
+        <!-- 5. Moučná váha v mlýnici (u hlavního vchodu do mlýnice) -->
+        <button class="map-hotspot" id="map-spot-4" style="top: 63%; left: 56%;" onclick="openStation(5)">
+          <div class="hotspot-medallion">
+            <img src="ikona_vaha.png" alt="Moučná váha" onerror="this.outerHTML='<span style=&quot;font-size:2rem;&quot;>⚖️</span>'" />
+            <span class="hotspot-number-pin" id="map-pin-4">5</span>
+          </div>
+          <span class="hotspot-tag" id="map-tag-4">5. Moučná váha</span>
+        </button>
+
+        <!-- FINÁLE: Truhla s mlýnským klíčem (u lávky přes potok) -->
+        <button class="map-hotspot chest-spot" style="top: 83%; left: 41%;" onclick="navigateTo('chest')">
+          <div class="hotspot-medallion">
+            <span style="font-size: 2.35rem;">🗝️</span>
+            <span class="hotspot-number-pin" style="background:#78350f;">🔐</span>
+          </div>
+          <span class="hotspot-tag" style="background:#78350f; border-color:#fde047;">Truhla s klíčem</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         STANOVIŠTĚ 1: ZRCADLOVÁ SÍŇ U MLÝNSKÉHO KOLA (Číslice 6)
+         ------------------------------------------------------- -->
+    <section id="view-station-1" class="content-container glass-panel hidden">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+        <h2 id="s1-header" style="font-size: 1.5rem; color: #2a180b;">1. Zrcadlová síň (1/8)</h2>
+        <span class="badge-pill">Odměna: 1. číslice kódu</span>
+      </div>
+
+      <p style="font-size: 1rem; color: #4a321e; margin-bottom: 12px;">
+        Klikni na zrcadlo se slovem, které patří do věty. Význam slov ti vysvětlí <strong>vodník Klapač</strong>!
+      </p>
+
+      <div style="background: rgba(254, 245, 225, 0.95); border: 2px solid #d97706; border-radius: 16px; padding: 14px; text-align: center;">
+        <p id="s1-sentence" style="font-family: 'Rubik', sans-serif; font-size: 1.35rem; font-weight: 700; color: #2a180b;"></p>
+      </div>
+
+      <div class="mirrors-stage">
+        <button class="ornate-mirror" id="s1-mirror-0" onclick="handleStation1(0)">
+          <span class="mirror-word-text" id="s1-word-0">mlýn</span>
+        </button>
+        <button class="ornate-mirror" id="s1-mirror-1" onclick="handleStation1(1)">
+          <span class="mirror-word-text" id="s1-word-1">mlít</span>
+        </button>
+      </div>
+
+      <div id="s1-feedback" class="feedback-banner feedback-neutral" style="margin-bottom: 14px;">
+        Vyber správné slovo v jednom ze zrcadel.
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn-secondary" onclick="navigateTo('map')">Zpět na mapu ➔</button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         STANOVIŠTĚ 2: PŮDA S 5 TRUHLIČKAMI (Číslice 2)
+         ------------------------------------------------------- -->
+    <section id="view-station-2" class="content-container glass-panel hidden">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+        <h2 id="s2-header" style="font-size: 1.5rem; color: #2a180b;">2. Půda s 5 truhličkami (1 / 5)</h2>
+        <span class="badge-pill">Odměna: 2. číslice kódu</span>
+      </div>
+
+      <p id="s2-instruction" style="font-size: 1rem; color: #4a321e; text-align: center;">
+        Do truhličky ulož jen slova příbuzná ke slovu <strong>MLÝN</strong>.
+      </p>
+
+      <div class="chest-banner">
+        <div id="s2-chest-counter" style="font-family: 'Rubik', sans-serif; font-size: 1.25rem; font-weight: 700;">
+          🧰 Truhlička: MLÝN (0 / 3)
+        </div>
+        <div class="chest-slots" id="s2-chest-slots">
+          <span class="chest-slot-pill">1. slovo</span>
+          <span class="chest-slot-pill">2. slovo</span>
+          <span class="chest-slot-pill">3. slovo</span>
+        </div>
+      </div>
+
+      <div class="word-cards-grid" id="s2-cards-grid"></div>
+
+      <div id="s2-feedback" class="feedback-banner feedback-neutral" style="margin-bottom: 14px;">
+        Klikni postupně na 3 příbuzná slova.
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn-secondary" onclick="navigateTo('map')">Zpět na mapu ➔</button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         STANOVIŠTĚ 3: SKUTEČNÉ BLUDIŠTĚ MEZI PYTLI MOUKY (Číslice 8)
+         ------------------------------------------------------- -->
+    <section id="view-station-3" class="content-container glass-panel hidden">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+        <h2 style="font-size: 1.5rem; color: #2a180b;">3. Bludiště mezi pytli mouky (<span id="s3-step-label">1</span>/8)</h2>
+        <span class="badge-pill">Odměna: 3. číslice kódu</span>
+      </div>
+
+      <p style="font-size: 0.96rem; color: #4a321e;">
+        Doplň správné písmeno a proveď mlynáře zatáčkami bludiště až k východu. Chyba tě vrátí o zatáčku zpět!
+      </p>
+
+      <!-- Kreslený 2D labyrint mezi pytli mouky -->
+      <div class="labyrinth-board" id="s3-labyrinth-box"></div>
+
+      <div style="background: rgba(254, 245, 225, 0.96); border: 2px solid #d97706; border-radius: 15px; padding: 12px 16px; text-align: center;">
+        <p id="s3-sentence" style="font-family: 'Rubik', sans-serif; font-size: 1.38rem; font-weight: 700; color: #2a180b;"></p>
+      </div>
+
+      <div class="letter-choices" id="s3-choices"></div>
+
+      <div id="s3-feedback" class="feedback-banner feedback-neutral" style="margin-bottom: 12px;">
+        Vyber správné písmeno do mezery ve slově.
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn-secondary" onclick="navigateTo('map')">Zpět na mapu ➔</button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         STANOVIŠTĚ 4: MLYNÁŘOVA ÚČETNÍ KNIHA (KRÁTKÝ TEXT, Číslice 5)
+         ------------------------------------------------------- -->
+    <section id="view-station-4" class="content-container glass-panel hidden">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+        <h2 style="font-size: 1.5rem; color: #2a180b;">4. Detektivní lupa (Účetní kniha)</h2>
+        <span class="badge-pill">Odměna: 4. číslice kódu</span>
+      </div>
+
+      <p style="font-size: 1rem; color: #4a321e;">
+        Skřítek Popleta udělal v mlynářově zápisu <strong>4 pravopisné chyby</strong>. Kliknutím označ všechny 4 chybné výrazy!
+      </p>
+
+      <div class="ledger-book" id="s4-book"></div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+        <div style="font-family: 'Rubik', sans-serif; font-size: 1.08rem; font-weight: 700; color: #78350f;">
+          Označeno slov: <span id="s4-count">0</span> / 4
+        </div>
+        <button class="btn-primary" id="s4-check-btn" onclick="checkStation4()">
+          🔍 Zkontrolovat chyby
+        </button>
+      </div>
+
+      <div id="s4-feedback" class="feedback-banner feedback-neutral" style="margin-bottom: 14px;">
+        Klikni na 4 chybně napsaná slova v knize.
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn-secondary" onclick="navigateTo('map')">Zpět na mapu ➔</button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         STANOVIŠTĚ 5: MOUČNÁ VÁHA V MLÝNICI (KOMPAKTNÍ, Číslice 1)
+         ------------------------------------------------------- -->
+    <section id="view-station-5" class="content-container glass-panel hidden">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+        <h2 id="s5-header" style="font-size: 1.48rem; color: #2a180b;">5. Moučná váha v mlýnici (1/5)</h2>
+        <span class="badge-pill">Odměna: 5. číslice kódu</span>
+      </div>
+
+      <div class="scale-compact-box">
+        <div class="riddle-pill" id="s5-riddle"></div>
+        <div id="s5-scale-svg-box" style="width: 100%; max-width: 390px;"></div>
+      </div>
+
+      <div class="weights-row" id="s5-weights"></div>
+
+      <div id="s5-feedback" class="feedback-banner feedback-neutral" style="margin-bottom: 12px;">
+        Vyber správné závaží a vyvaž misky vah!
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn-secondary" onclick="navigateTo('map')">Zpět na mapu ➔</button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         FINÁLE: TRUHLA S MLÝNSKÝM KLÍČEM (ZÁMEK)
+         ------------------------------------------------------- -->
+    <section id="view-chest" class="content-container glass-panel hidden" style="max-width: 580px; text-align: center;">
+      <div style="font-size: 3rem; margin-bottom: 4px;">🗝️</div>
+      <h2 style="font-size: 1.75rem; color: #2a180b; margin-bottom: 6px;">Truhla s mlýnským klíčem</h2>
+      <p style="font-size: 1rem; color: #4a321e;">
+        Zadej pěticiferný kód získaný na pěti stanovištích starého mlýna (v pořadí 1. až 5. úkolu):
+      </p>
+
+      <div class="padlock-inputs">
+        <input class="padlock-digit" type="text" inputmode="numeric" maxlength="1" data-pos="0" />
+        <input class="padlock-digit" type="text" inputmode="numeric" maxlength="1" data-pos="1" />
+        <input class="padlock-digit" type="text" inputmode="numeric" maxlength="1" data-pos="2" />
+        <input class="padlock-digit" type="text" inputmode="numeric" maxlength="1" data-pos="3" />
+        <input class="padlock-digit" type="text" inputmode="numeric" maxlength="1" data-pos="4" />
+      </div>
+
+      <div id="chest-feedback" class="feedback-banner feedback-neutral" style="margin-bottom: 16px;">
+        Zadej všech 5 číslic a odemkni truhlu!
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+        <button class="btn-secondary" onclick="navigateTo('map')">⬅ Zpět na mapu</button>
+        <button class="btn-primary" onclick="unlockTreasureChest()">Odemknout truhlu 🔓</button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         VÍTĚZSTVÍ: DIPLOM MISTRA PRAVOPISU
+         ------------------------------------------------------- -->
+    <section id="view-diploma" class="content-container hidden" style="max-width: 740px;">
+      <div class="diploma-sheet">
+        <div style="font-size: 2.8rem; margin-bottom: 4px;">🏆🌊🏆</div>
+        <div style="font-family: 'Rubik', sans-serif; font-weight: 700; color: #b45309; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.88rem;">
+          Starý vodní mlýn • Vyjmenovaná slova po L
+        </div>
+        <h1 style="font-size: 2.15rem; color: #2a180b; margin: 4px 0 12px;">
+          DIPLOM MISTRA PRAVOPISU
+        </h1>
+
+        <p style="font-size: 1.05rem; color: #4a321e;">Tento diplom získává šikovný detektiv / šikovná detektivka:</p>
+        <div id="diploma-name" style="font-family: 'Rubik', sans-serif; font-size: 2rem; font-weight: 800; color: #15803d; margin: 8px 0 4px; text-decoration: underline wavy #f59e0b; text-underline-offset: 7px;">
+          Jméno žáka
+        </div>
+        <div id="diploma-class" style="font-weight: 800; color: #78350f; margin-bottom: 14px;">
+          Třída: 3. třída
         </div>
 
-        <div class="mirrors-row">
-          <button class="mirror-card" id="s1-mirror-0" onclick="handleStation1(0)">
-            <span class="mirror-word" id="s1-word-0">mlýn</span>
-          </button>
-          <button class="mirror-card" id="s1-mirror-1" onclick="handleStation1(1)">
-            <span class="mirror-word" id="s1-word-1">mlít</span>
-          </button>
-        </div>
-
-        <div id="s1-feedback" class="feedback-banner feedback-neutral" style="margin-bottom: 18px;">
-          Vyber správné slovo v jednom ze zrcadel.
-        </div>
-
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <button class="btn-secondary" onclick="navigateTo('map')">Zpět na mapu ➔</button>
-        </div>
-      </section>
-
-      <!-- -------------------------------------------------------
-           STANOVIŠTĚ 2: PŮDA S 5 TRUHLIČKAMI (Číslice 2)
-           ------------------------------------------------------- -->
-      <section id="view-station-2" class="story-card hidden">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
-          <h2 id="s2-header" style="font-size: 1.65rem; color: #2c1a0e;">2. Půda s 5 truhličkami (1 / 5)</h2>
-          <span class="badge-pill">Odměna: 2. číslice kódu</span>
-        </div>
-
-        <p id="s2-instruction" style="font-size: 1.08rem; color: #4a321e; text-align: center;">
-          Do truhličky ulož jen slova příbuzná ke slovu <strong>MLÝN</strong> (kde doplníme tvrdé Y).
+        <p style="font-size: 1.02rem; color: #2a180b; max-width: 540px; margin: 0 auto 16px;">
+          Úspěšně vyřešil(a) všechna stanoviště ve starém vodním mlýně, napravil(a) popleteniny skřítka Poplety, odemkl(a) truhlu kódem <strong>6 - 2 - 8 - 5 - 1</strong> a znovu roztočil(a) mlýnské kolo!
         </p>
 
-        <div class="chest-banner">
-          <div id="s2-chest-counter" style="font-family: 'Fredoka', sans-serif; font-size: 1.35rem; font-weight: 700;">
-            🧰 Truhlička: MLÝN (0 / 3)
+        <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
+          <div style="background: #fef3c7; border: 2px solid #d97706; border-radius: 13px; padding: 8px 16px;">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #92400e; text-transform: uppercase;">Počet chyb</div>
+            <div id="diploma-mistakes-count" style="font-family: 'Rubik', sans-serif; font-size: 1.3rem; font-weight: 800; color: #2a180b;">0</div>
           </div>
-          <div class="chest-slots" id="s2-chest-slots">
-            <span class="chest-slot-pill">1. slovo</span>
-            <span class="chest-slot-pill">2. slovo</span>
-            <span class="chest-slot-pill">3. slovo</span>
-          </div>
-        </div>
-
-        <div class="word-cards-grid" id="s2-cards-grid"></div>
-
-        <div id="s2-feedback" class="feedback-banner feedback-neutral" style="margin-bottom: 18px;">
-          Klikni postupně na 3 příbuzná slova.
-        </div>
-
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <button class="btn-secondary" onclick="navigateTo('map')">Zpět na mapu ➔</button>
-        </div>
-      </section>
-
-      <!-- -------------------------------------------------------
-           STANOVIŠTĚ 3: BLUDIŠTĚ MEZI PYTLI MOUKY (Číslice 8)
-           ------------------------------------------------------- -->
-      <section id="view-station-3" class="story-card hidden">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
-          <h2 style="font-size: 1.65rem; color: #2c1a0e;">3. Bludiště mezi pytli mouky</h2>
-          <span class="badge-pill">Odměna: 3. číslice kódu</span>
-        </div>
-
-        <p style="font-size: 1.06rem; color: #4a321e;">
-          Doplň správné písmeno a doveď mlynáře skrz <strong>8 kroků</strong> bludištěm. Chyba tě vrátí o krok zpět!
-        </p>
-
-        <div class="maze-track" id="s3-track"></div>
-
-        <div style="background: #fef5e1; border: 2.5px solid #d97706; border-radius: 18px; padding: 20px; text-align: center;">
-          <div style="font-size: 0.85rem; font-weight: 800; color: #b45309; text-transform: uppercase; margin-bottom: 6px;">
-            Krok <span id="s3-step-label">1</span> z 8
-          </div>
-          <p id="s3-sentence" style="font-family: 'Fredoka', sans-serif; font-size: 1.55rem; font-weight: 600; color: #2c1a0e;"></p>
-        </div>
-
-        <div class="letter-choices" id="s3-choices"></div>
-
-        <div id="s3-feedback" class="feedback-banner feedback-neutral" style="margin-bottom: 18px;">
-          Vyber správné písmeno do mezery ve slově.
-        </div>
-
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <button class="btn-secondary" onclick="navigateTo('map')">Zpět na mapu ➔</button>
-        </div>
-      </section>
-
-      <!-- -------------------------------------------------------
-           STANOVIŠTĚ 4: MLYNÁŘOVA ÚČETNÍ KNIHA (Číslice 5)
-           ------------------------------------------------------- -->
-      <section id="view-station-4" class="story-card hidden">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
-          <h2 style="font-size: 1.65rem; color: #2c1a0e;">4. Detektivní lupa (Účetní kniha)</h2>
-          <span class="badge-pill">Odměna: 4. číslice kódu</span>
-        </div>
-
-        <p style="font-size: 1.06rem; color: #4a321e;">
-          Skřítek Kazišuk udělal v mlynářově účetní knize přesně <strong>4 pravopisné chyby</strong>. Kliknutím označ všechny 4 chybné výrazy a pak dej zkontrolovat!
-        </p>
-
-        <div class="ledger-book" id="s4-book"></div>
-
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
-          <div style="font-family: 'Fredoka', sans-serif; font-size: 1.15rem; font-weight: 700; color: #78350f;">
-            Označeno slov: <span id="s4-count">0</span> / 4
-          </div>
-          <button class="btn-primary" id="s4-check-btn" onclick="checkStation4()">
-            🔍 Zkontrolovat označené chyby
-          </button>
-        </div>
-
-        <div id="s4-feedback" class="feedback-banner feedback-neutral" style="margin-bottom: 18px;">
-          Klikni na slova s pravopisnou chybou, až jich bude označeno 4.
-        </div>
-
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <button class="btn-secondary" onclick="navigateTo('map')">Zpět na mapu ➔</button>
-        </div>
-      </section>
-
-      <!-- -------------------------------------------------------
-           STANOVIŠTĚ 5: MOUČNÁ VÁHA V MLÝNICI (Číslice 1)
-           ------------------------------------------------------- -->
-      <section id="view-station-5" class="story-card hidden">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
-          <h2 id="s5-header" style="font-size: 1.65rem; color: #2c1a0e;">5. Moučná váha v mlýnici (1/5)</h2>
-          <span class="badge-pill">Odměna: 5. číslice kódu</span>
-        </div>
-
-        <p style="font-size: 1.06rem; color: #4a321e;">
-          Na levé misce leží těžká hádanka. Vyber správné závaží, přesuň ho na pravou misku a vyvaž váhu!
-        </p>
-
-        <div class="scale-arena">
-          <div class="scale-beam-wrapper">
-            <div class="scale-beam" id="s5-beam">
-              <div class="scale-pan">
-                <div style="font-size: 0.78rem; font-weight: 800; color: #b45309; text-transform: uppercase; margin-bottom: 4px;">📜 Hádanka</div>
-                <div id="s5-riddle" style="font-weight: 700; font-size: 1rem; color: #2c1a0e;"></div>
-              </div>
-              <div class="scale-pan" id="s5-right-pan">
-                <div style="font-size: 0.78rem; font-weight: 800; color: #5c4028; text-transform: uppercase; margin-bottom: 4px;">⚖️ Pravá miska</div>
-                <div id="s5-right-label" style="font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.1rem; color: #78350f;">? Prázdná miska</div>
-              </div>
-            </div>
-            <div class="scale-pillar"></div>
-            <div class="scale-base"></div>
+          <div style="background: #fef3c7; border: 2px solid #d97706; border-radius: 13px; padding: 8px 16px;">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #92400e; text-transform: uppercase;">Datum</div>
+            <div id="diploma-date" style="font-family: 'Rubik', sans-serif; font-size: 1.3rem; font-weight: 800; color: #2a180b;"></div>
           </div>
         </div>
 
-        <div class="weights-row" id="s5-weights"></div>
+        <div id="diploma-practice-box" style="background: rgba(255,255,255,0.88); border: 2px solid #b08968; border-radius: 15px; padding: 12px 16px; text-align: left; max-width: 580px; margin: 0 auto 16px;"></div>
 
-        <div id="s5-feedback" class="feedback-banner feedback-neutral" style="margin-bottom: 18px;">
-          Vyber závaží se správným slovem.
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 2px dashed #b08968; padding-top: 12px; font-size: 0.92rem; color: #5c3d24;">
+          <span>Mlýn zase klape! ⚙️</span>
+          <span style="font-style: italic; font-weight: 800;">Vodník Klapač, strážce mlýna 🐸</span>
         </div>
+      </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <button class="btn-secondary" onclick="navigateTo('map')">Zpět na mapu ➔</button>
-        </div>
-      </section>
+      <div class="no-print" style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+        <button class="btn-primary" onclick="window.print()">🖨️ Vytisknout diplom</button>
+        <button class="btn-secondary" onclick="restartWholeGame()">🔄 Hrát znovu</button>
+      </div>
+    </section>
 
-      <!-- -------------------------------------------------------
-           FINÁLE: TRUHLA S MLÝNSKÝM KLÍČEM (ZÁMEK)
-           ------------------------------------------------------- -->
-      <section id="view-chest" class="story-card hidden" style="max-width: 620px; margin: 0 auto; text-align: center;">
-        <div style="font-size: 3.4rem; margin-bottom: 6px;">🗝️</div>
-        <h2 style="font-size: 1.9rem; color: #2c1a0e; margin-bottom: 8px;">Truhla s mlýnským klíčem</h2>
-        <p style="font-size: 1.06rem; color: #4a321e;">
-          Zadej pěticiferný kód získaný na pěti stanovištích starého mlýna (v pořadí 1. až 5. úkolu):
-        </p>
-
-        <div class="padlock-inputs">
-          <input class="padlock-digit" type="text" inputmode="numeric" maxlength="1" data-pos="0" />
-          <input class="padlock-digit" type="text" inputmode="numeric" maxlength="1" data-pos="1" />
-          <input class="padlock-digit" type="text" inputmode="numeric" maxlength="1" data-pos="2" />
-          <input class="padlock-digit" type="text" inputmode="numeric" maxlength="1" data-pos="3" />
-          <input class="padlock-digit" type="text" inputmode="numeric" maxlength="1" data-pos="4" />
-        </div>
-
-        <div id="chest-feedback" class="feedback-banner feedback-neutral" style="margin-bottom: 18px;">
-          Zadej všech 5 číslic a odemkni truhlu!
-        </div>
-
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-          <button class="btn-secondary" onclick="navigateTo('map')">⬅ Zpět na mapu</button>
-          <button class="btn-primary" onclick="unlockTreasureChest()">Odemknout truhlu 🔓</button>
-        </div>
-      </section>
-
-      <!-- -------------------------------------------------------
-           VÍTĚZSTVÍ: DIPLOM MISTRA PRAVOPISU
-           ------------------------------------------------------- -->
-      <section id="view-diploma" class="hidden" style="max-width: 780px; margin: 0 auto;">
-        <div class="diploma-sheet">
-          <div style="font-size: 3.2rem; margin-bottom: 4px;">🏆🌊🏆</div>
-          <div style="font-family: 'Fredoka', sans-serif; font-weight: 700; color: #b45309; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.92rem;">
-            Starý vodní mlýn • Vyjmenovaná slova po L
-          </div>
-          <h1 style="font-size: 2.4rem; color: #2c1a0e; margin: 6px 0 14px;">
-            DIPLOM MISTRA PRAVOPISU
-          </h1>
-
-          <p style="font-size: 1.1rem; color: #4a321e;">Tento diplom získává šikovný detektiv / šikovná detektivka:</p>
-          <div id="diploma-name" style="font-family: 'Fredoka', sans-serif; font-size: 2.15rem; font-weight: 700; color: #15803d; margin: 10px 0 6px; text-decoration: underline wavy #f59e0b; text-underline-offset: 8px;">
-            Jméno žáka
-          </div>
-          <div id="diploma-class" style="font-weight: 700; color: #78350f; margin-bottom: 18px;">
-            Třída: 3. třída
-          </div>
-
-          <p style="font-size: 1.06rem; color: #2c1a0e; max-width: 560px; margin: 0 auto 20px;">
-            Úspěšně vyřešil(a) všechna stanoviště ve starém vodním mlýně, porazil(a) skřítka Kazišuka, odemkl(a) truhlu tajným kódem <strong>6 - 2 - 8 - 5 - 1</strong> a znovu roztočil(a) mlýnské kolo!
-          </p>
-
-          <div style="display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 20px;">
-            <div style="background: #fef3c7; border: 2px solid #d97706; border-radius: 14px; padding: 10px 18px;">
-              <div style="font-size: 0.82rem; font-weight: 800; color: #92400e; text-transform: uppercase;">Počet chyb</div>
-              <div id="diploma-mistakes-count" style="font-family: 'Fredoka', sans-serif; font-size: 1.4rem; font-weight: 700; color: #2c1a0e;">0</div>
-            </div>
-            <div style="background: #fef3c7; border: 2px solid #d97706; border-radius: 14px; padding: 10px 18px;">
-              <div style="font-size: 0.82rem; font-weight: 800; color: #92400e; text-transform: uppercase;">Datum</div>
-              <div id="diploma-date" style="font-family: 'Fredoka', sans-serif; font-size: 1.4rem; font-weight: 700; color: #2c1a0e;"></div>
-            </div>
-          </div>
-
-          <div id="diploma-practice-box" style="background: rgba(255,255,255,0.85); border: 2px solid #b08968; border-radius: 16px; padding: 14px 18px; text-align: left; max-width: 600px; margin: 0 auto 20px;"></div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 2px dashed #b08968; padding-top: 14px; font-size: 0.95rem; color: #5c4028;">
-            <span>Mlýn zase klape! ⚙️</span>
-            <span style="font-style: italic; font-weight: 700;">Vodník Klapač, strážce mlýna 🐸</span>
-          </div>
-        </div>
-
-        <div class="no-print" style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 20px;">
-          <button class="btn-primary" onclick="window.print()">🖨️ Vytisknout diplom</button>
-          <button class="btn-secondary" onclick="restartWholeGame()">🔄 Hrát znovu</button>
-        </div>
-      </section>
-
-    </div>
   </main>
 
   <!-- =========================================================
@@ -1478,11 +1405,11 @@
        ========================================================= -->
   <div id="klapac-dock" class="klapac-dock hidden">
     <div id="klapac-bubble" class="klapac-bubble hidden">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-        <strong style="font-family: 'Fredoka', sans-serif; color: #15803d; font-size: 1.05rem;">🐸 Vodník Klapač radí:</strong>
-        <button onclick="toggleKlapacBubble(false)" style="background: none; font-size: 1.1rem; color: #78350f; font-weight: 800;">✕</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+        <strong style="font-family: 'Rubik', sans-serif; color: #15803d; font-size: 1rem;">🐸 Vodník Klapač radí:</strong>
+        <button onclick="toggleKlapacBubble(false)" style="background: none; font-size: 1.05rem; color: #78350f; font-weight: 800;">✕</button>
       </div>
-      <p id="klapac-hint-text" style="line-height: 1.48; color: #2c1a0e;"></p>
+      <p id="klapac-hint-text" style="line-height: 1.44; color: #2a180b;"></p>
     </div>
 
     <button class="klapac-trigger" onclick="toggleKlapacBubble()">
@@ -1500,9 +1427,6 @@
     // =========================================================================
     const GOOGLE_SCRIPT_URL = "";
 
-    // =========================================================================
-    // FALLBACK SVG VODNÍKA KLAPAČE (pokud není v složce vodnik_klapac.png)
-    // =========================================================================
     const KLAPAC_FALLBACK_SVG = `
       <svg viewBox="0 0 100 100" style="width:100%;height:100%;">
         <rect width="100" height="100" fill="#ecfdf5"/>
@@ -1525,37 +1449,37 @@
     // =========================================================================
     const SECRET_CODE = ["6", "2", "8", "5", "1"];
 
-    // 1. STANOVIŠTĚ: Zrcadlová síň (8 dvojic bez vysvětlení v závorce; vysvětlení má Klapač)
+    // 1. STANOVIŠTĚ: Zrcadlová síň (2. věta má volbu mlít / mlýt!)
     const S1_QUESTIONS = [
       {
         sentence: "Na potoce klape starý dřevěný ____.",
-        options: ["mlýn", "mlít"],
+        options: ["mlýn", "mlín"],
         correct: 0,
-        klapacHint: "<strong>mlýn</strong> = budova s kolem u vody, kde se mele mouka × <strong>mlít</strong> = rozemílat obilí."
+        klapacHint: "<strong>mlýn</strong> je vyjmenované slovo po L – píšeme tvrdé <strong>ý</strong>."
       },
       {
         sentence: "Babička jde do mlýna ____ čerstvé obilí.",
-        options: ["mlít", "mlýn"],
+        options: ["mlít", "mlýt"],
         correct: 0,
-        klapacHint: "<strong>mlít</strong> = činnost (co bude babička dělat s obilím?) × <strong>mlýn</strong> = samotná budova."
+        klapacHint: "Sloveso <strong>mlít</strong> (rozemílat obilí) není vyjmenované slovo – píšeme měkké <strong>í</strong>!"
       },
       {
         sentence: "Před bouřkou se na obloze silně ____.",
         options: ["blýská", "blízká"],
         correct: 0,
-        klapacHint: "<strong>blýská se</strong> = na obloze šlehají blesky při bouřce × <strong>blízká</strong> = taková, která je nedaleko."
+        klapacHint: "<strong>blýská se</strong> = na obloze šlehají blesky (tvrdé ý) × <strong>blízká</strong> = nedaleká (měkké í)."
       },
       {
         sentence: "Naše vesnice je lesu velmi ____.",
         options: ["blízká", "blýská"],
         correct: 0,
-        klapacHint: "<strong>blízká</strong> = ležící blízko, nedaleko od lesa × <strong>blýská</strong> = vytváří blesky."
+        klapacHint: "<strong>blízká</strong> = ležící blízko, nedaleko od lesa (píšeme měkké í)."
       },
       {
         sentence: "Dědeček si hladí svou ____ hlavu.",
         options: ["lysou", "lisou"],
         correct: 0,
-        klapacHint: "<strong>lysý</strong> = bez vlasů, holohlavý × <strong>lis</strong> = stroj na mačkání ovoce nebo papíru."
+        klapacHint: "<strong>lysý</strong> = bez vlasů, holohlavý (vyjmenované slovo, tvrdé y) × <strong>lis</strong> = stroj na mačkání."
       },
       {
         sentence: "Na podzim budeme na zahradě ____ jablka na mošt.",
@@ -1577,7 +1501,7 @@
       }
     ];
 
-    // 2. STANOVIŠTĚ: Půda s 5 truhličkami (5 truhliček po 3 příbuzných slovech + 3 nachytávky)
+    // 2. STANOVIŠTĚ: Půda s 5 truhličkami
     const S2_CHESTS = [
       {
         root: "MLÝN",
@@ -1601,17 +1525,17 @@
         root: "PLYNOUT",
         correct: ["plyn", "plynulý", "uplynout"],
         distractors: ["plivnout", "plíseň", "plakat"],
-        hint: "Do truhličky <strong>PLYNOUT</strong> patří slova vyjadřující plynulý pohyb, plynutí času nebo plyn."
+        hint: "Do truhličky <strong>PLYNOUT</strong> patří slova vyjadřující plynulý pohyb nebo plyn."
       },
       {
         root: "BLÝSKAT SE",
         correct: ["blesk", "blýskavice", "zablýsknout se"],
         distractors: ["blízký", "blízko", "blížit se"],
-        hint: "Do truhličky <strong>BLÝSKAT SE</strong> patří jen slova spojená se světlem a blesky (pozor na slovo blízko!)."
+        hint: "Do truhličky <strong>BLÝSKAT SE</strong> patří jen slova spojená s blesky (pozor na slovo blízko!)."
       }
     ];
 
-    // 3. STANOVIŠTĚ: Bludiště mezi pytli mouky (8 kroků příběhu včetně lípa, lískové)
+    // 3. STANOVIŠTĚ: Bludiště mezi pytli mouky (8 zatáček včetně lípa a lískové)
     const S3_STEPS = [
       {
         before: "U starého ml",
@@ -1679,91 +1603,63 @@
       }
     ];
 
-    // 4. STANOVIŠTĚ: Mlynářova účetní kniha (4 chyby: mlín, nepline, líže, peliněk)
+    // 4. STANOVIŠTĚ: Mlynářova účetní kniha (Krátký přehledný text pro 3. třídu)
     const S4_TOKENS = [
-      { text: "Včera", isError: false },
-      { text: "jsem", isError: false },
-      { text: "otevřel", isError: false },
-      { text: "náš", isError: false },
+      { text: "Náš", isError: false },
       { text: "starý", isError: false },
       { text: "mlín", isError: true, correct: "mlýn" },
-      { text: "už", isError: false },
-      { text: "brzy", isError: false },
-      { text: "ráno.", isError: false },
+      { text: "stojí", isError: false },
+      { text: "u", isError: false },
+      { text: "potoka.", isError: false },
       { text: "Voda", isError: false },
-      { text: "v", isError: false },
-      { text: "náhonu", isError: false },
       { text: "dnes", isError: false },
       { text: "skoro", isError: false },
       { text: "nepline,", isError: true, correct: "neplyne" },
       { text: "protože", isError: false },
       { text: "je", isError: false },
-      { text: "velké", isError: false },
       { text: "sucho.", isError: false },
-      { text: "Blízko", isError: false },
-      { text: "hráze", isError: false },
+      { text: "U", isError: false },
+      { text: "dveří", isError: false },
       { text: "stojí", isError: false },
-      { text: "stará", isError: false },
-      { text: "lípa", isError: false },
-      { text: "a", isError: false },
-      { text: "pod", isError: false },
-      { text: "ní", isError: false },
-      { text: "leží", isError: false },
       { text: "dětské", isError: false },
       { text: "líže", isError: true, correct: "lyže" },
-      { text: "připravené", isError: false },
+      { text: "a", isError: false },
       { text: "na", isError: false },
-      { text: "zimu.", isError: false },
-      { text: "Na", isError: false },
       { text: "polici", isError: false },
-      { text: "u", isError: false },
-      { text: "okna", isError: false },
-      { text: "suším", isError: false },
+      { text: "se", isError: false },
+      { text: "suší", isError: false },
       { text: "hořký", isError: false },
-      { text: "peliněk", isError: true, correct: "pelyněk" },
-      { text: "na", isError: false },
-      { text: "čaj.", isError: false },
-      { text: "Vodník", isError: false },
-      { text: "Klapač", isError: false },
-      { text: "mi", isError: false },
-      { text: "slíbil,", isError: false },
-      { text: "že", isError: false },
-      { text: "zítra", isError: false },
-      { text: "zase", isError: false },
-      { text: "pustí", isError: false },
-      { text: "vodu", isError: false },
-      { text: "na", isError: false },
-      { text: "kolo.", isError: false }
+      { text: "peliněk.", isError: true, correct: "pelyněk" }
     ];
 
-    // 5. STANOVIŠTĚ: Moučná váha v mlýnici (5 hádanek na význam: pelyněk, mlynář, lýtko, lyska, plynule)
+    // 5. STANOVIŠTĚ: Moučná váha v mlýnici (Kompaktní hádanky)
     const S5_RIDDLES = [
       {
-        riddle: "Léčivá bylina s velmi hořkou chutí, ze které se vaří čaj na žaludek.",
+        riddle: "Léčivá bylina s velmi hořkou chutí na čaj:",
         options: ["pelyněk", "peliněk", "kopřiva"],
         correct: 0,
-        hint: "Tato hořká bylina je vyjmenované slovo po L – píšeme <strong>pelyněk</strong> s tvrdým y."
+        hint: "Hořká bylina je vyjmenované slovo po L – píšeme <strong>pelyněk</strong> s tvrdým y."
       },
       {
-        riddle: "Řemeslník, který ve mlýně mele obilí na mouku.",
+        riddle: "Řemeslník, který ve mlýně mele obilí na mouku:",
         options: ["mlynář", "mlinář", "pekař"],
         correct: 0,
-        hint: "Slovo příbuzné k vyjmenovanému slovu mlýn – píšeme <strong>mlynář</strong> s tvrdým y."
+        hint: "Slovo příbuzné ke slovu mlýn – píšeme <strong>mlynář</strong> s tvrdým y."
       },
       {
-        riddle: "Zadní svalnatá část lidské nohy pod kolenem.",
+        riddle: "Zadní svalnatá část lidské nohy pod kolenem:",
         options: ["lýtko", "lítko", "kotník"],
         correct: 0,
         hint: "Část nohy <strong>lýtko</strong> je vyjmenované slovo po L – píšeme tvrdé ý."
       },
       {
-        riddle: "Vodní pták s černým peřím a bílou skvrnkou nad zobákem.",
+        riddle: "Černý vodní pták s bílou skvrnkou nad zobákem:",
         options: ["lyska", "liska", "labuť"],
         correct: 0,
         hint: "Vodní pták <strong>lyska</strong> je vyjmenované slovo po L (na rozdíl od zvířete liška)."
       },
       {
-        riddle: "Slovo, které znamená hladce, bez zastavení a bez zadrhávání (např. číst ____).",
+        riddle: "Hladce, bez zastavení a zadrhávání (číst ____):",
         options: ["plynule", "plinule", "rychle"],
         correct: 0,
         hint: "Příbuzné ke slovu plynout – píšeme <strong>plynule</strong> s tvrdým y."
@@ -1851,9 +1747,7 @@
             o.stop(now + idx * 0.1 + 0.36);
           });
         }
-      } catch (e) {
-        // Ignorujeme chybu audia na blokovaných zařízeních
-      }
+      } catch (e) {}
     }
 
     function toggleSound() {
@@ -1863,7 +1757,7 @@
     }
 
     // =========================================================================
-    // INICIALIZACE OBRÁZKŮ A POZADÍ
+    // POZADÍ JEDNOTLIVÝCH SCÉN
     // =========================================================================
     const SCENE_BACKGROUNDS = {
       intro: "mlyn_mapa.jpg",
@@ -1884,7 +1778,6 @@
     }
 
     function initAssets() {
-      // Avatar vodníka Klapače
       const avatarBox = document.getElementById("klapac-avatar-box");
       const img = new Image();
       img.src = "vodnik_klapac.png";
@@ -1898,16 +1791,6 @@
       };
       img.onerror = () => {
         avatarBox.innerHTML = KLAPAC_FALLBACK_SVG;
-      };
-
-      // Pozadí mapy mlýna uvnitř map-board
-      const mapBoard = document.getElementById("map-board");
-      const mapImg = new Image();
-      mapImg.src = "mlyn_mapa.jpg";
-      mapImg.onload = () => {
-        mapBoard.style.backgroundImage = `url('mlyn_mapa.jpg')`;
-        const svg = document.getElementById("map-fallback-svg");
-        if (svg) svg.style.display = "none";
       };
     }
 
@@ -1975,7 +1858,7 @@
       document.getElementById("nav-intro").classList.toggle("active", viewKey === "intro");
       document.getElementById("nav-map").classList.toggle("active", viewKey === "map");
 
-      if (viewKey === "map") refreshMapCards();
+      if (viewKey === "map") refreshMapSpots();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2003,27 +1886,33 @@
         slot.classList.add("unlocked");
       }
 
-      refreshMapCards();
+      refreshMapSpots();
 
-      // Zobrazí radostnou bublinu Klapače s číslicí
       showKlapacMessage(
-        `${message} Získal(a) jsi <strong>${idx + 1}. číslici kódu: <span style="font-size:1.35rem; color:#15803d;">${SECRET_CODE[idx]}</span></strong>!`
+        `${message} Získal(a) jsi <strong>${idx + 1}. číslici kódu: <span style="font-size:1.3rem; color:#15803d;">${SECRET_CODE[idx]}</span></strong>!`
       );
     }
 
-    function refreshMapCards() {
+    function refreshMapSpots() {
+      const names = [
+        "1. Zrcadlová síň",
+        "2. Půda s truhličkami",
+        "3. Bludiště pytlů",
+        "4. Účetní kniha",
+        "5. Moučná váha"
+      ];
       for (let i = 0; i < 5; i++) {
-        const card = document.getElementById(`map-card-${i}`);
-        const badge = document.getElementById(`map-badge-${i}`);
-        const sub = document.getElementById(`map-sub-${i}`);
+        const spot = document.getElementById(`map-spot-${i}`);
+        const pin = document.getElementById(`map-pin-${i}`);
+        const tag = document.getElementById(`map-tag-${i}`);
         if (state.solved[i]) {
-          card.classList.add("done");
-          badge.textContent = SECRET_CODE[i];
-          sub.textContent = `✅ Splněno • Číslice ${SECRET_CODE[i]}`;
-          sub.style.color = "#15803d";
+          spot.classList.add("done");
+          pin.textContent = SECRET_CODE[i];
+          tag.textContent = `✅ ${names[i]} (${SECRET_CODE[i]})`;
         } else {
-          card.classList.remove("done");
-          badge.textContent = String(i + 1);
+          spot.classList.remove("done");
+          pin.textContent = String(i + 1);
+          tag.textContent = names[i];
         }
       }
     }
@@ -2054,11 +1943,11 @@
       const v = state.currentView;
 
       if (v === "intro") {
-        hint = "Klikni na tlačítko <strong>Otevřít mapu mlýna</strong> a postupně projdi všech 5 stanovišť. Za každé dostaneš jednu číslici!";
+        hint = "Klikni na tlačítko <strong>Otevřít mapu mlýna</strong> a projdi všech 5 stanovišť na mapě.";
       } else if (v === "map") {
         const left = state.solved.filter(x => !x).length;
         hint = left > 0
-          ? `Zbývá ti prozkoumat ještě <strong>${left}</strong> stanoviště. Až posbíráš všech 5 číslic, otevři <strong>Truhlu s klíčem</strong>!`
+          ? `Zbývá ti prozkoumat ještě <strong>${left}</strong> stanoviště na mapě. Pak otevři <strong>Truhlu s klíčem</strong>!`
           : `Máš všech 5 číslic! Klikni na <strong>Truhlu s klíčem</strong> a zadej kód <strong>6 - 2 - 8 - 5 - 1</strong>.`;
       } else if (v === "station-1") {
         hint = S1_QUESTIONS[state.s1Index].klapacHint;
@@ -2067,7 +1956,7 @@
       } else if (v === "station-3") {
         hint = S3_STEPS[state.s3Step].hint;
       } else if (v === "station-4") {
-        hint = "Hledej v knize <strong>4 slova</strong>, ve kterých skřítek Kazišuk napsal měkké <strong>i/í</strong> místo tvrdého <strong>y/ý</strong> (patří k vyjmenovaným slovům <em>mlýn, plynout, lyže, pelyněk</em>).";
+        hint = "Hledej v zápisu <strong>4 slova</strong>, ve kterých skřítek Popleta napsal měkké <strong>i/í</strong> místo tvrdého <strong>y/ý</strong> (patří ke slovům <em>mlýn, plynout, lyže, pelyněk</em>).";
       } else if (v === "station-5") {
         hint = S5_RIDDLES[state.s5Index].hint;
       } else if (v === "chest") {
@@ -2121,13 +2010,13 @@
               markStationSolved(0, "Všechna zrcadla v síni se rozzářila!");
             }
           }
-        }, 650);
+        }, 620);
       } else {
         playTone("bad");
         mirrorEl.classList.add("shake");
-        setTimeout(() => mirrorEl.classList.remove("shake"), 420);
+        setTimeout(() => mirrorEl.classList.remove("shake"), 400);
         fb.className = "feedback-banner feedback-error";
-        fb.textContent = `❌ Slovo „${q.options[choiceIdx]}“ sem významem nepatří. Zkus druhé zrcadlo nebo se zeptej Klapače!`;
+        fb.textContent = `❌ Slovo „${q.options[choiceIdx]}“ sem nepatří. Zkus druhé zrcadlo nebo se zeptej Klapače!`;
         logMistake("1. Zrcadlová síň", q.sentence, q.options[choiceIdx], q.options[q.correct]);
       }
     }
@@ -2154,7 +2043,7 @@
     function renderStation2() {
       const chest = S2_CHESTS[state.s2ChestIdx];
       document.getElementById("s2-header").textContent = `2. Půda s 5 truhličkami (${state.s2ChestIdx + 1} / ${S2_CHESTS.length})`;
-      document.getElementById("s2-instruction").innerHTML = `Do truhličky ulož jen slova příbuzná ke slovu <strong>${chest.root}</strong> (kde doplníme tvrdé Y).`;
+      document.getElementById("s2-instruction").innerHTML = `Do truhličky ulož jen slova příbuzná ke slovu <strong>${chest.root}</strong>.`;
       document.getElementById("s2-chest-counter").textContent = `🧰 Truhlička: ${chest.root} (${state.s2FoundInChest.length} / 3)`;
 
       const slotsEl = document.getElementById("s2-chest-slots");
@@ -2209,41 +2098,109 @@
               markStationSolved(1, "Všech 5 truhliček na půdě zacvaklo zlatým zámkem!");
               renderStation2();
             }
-          }, 700);
+          }, 650);
         }
       } else {
         playTone("bad");
         btnEl.classList.add("shake");
-        setTimeout(() => btnEl.classList.remove("shake"), 420);
+        setTimeout(() => btnEl.classList.remove("shake"), 400);
         fb.className = "feedback-banner feedback-error";
-        fb.textContent = `❌ Slovo „${word}“ nepatří do truhličky ${chest.root} (píše se v něm měkké i/í).`;
+        fb.textContent = `❌ Slovo „${word}“ nepatří do truhličky ${chest.root}.`;
         logMistake("2. Půda s truhličkami", `Truhlička ${chest.root}`, word, chest.correct.join(", "));
       }
     }
 
     // =========================================================================
-    // STANOVIŠTĚ 3: BLUDIŠTĚ MEZI PYTLI MOUKY
+    // STANOVIŠTĚ 3: SKUTEČNÉ BLUDIŠTĚ MEZI PYTLI MOUKY (2D SVG LABYRINT)
     // =========================================================================
+    // Souřadnice 8 zatáček (uzlů) uvnitř klikatého bludiště mezi pytli mouky
+    const MAZE_NODES = [
+      { x: 95, y: 165 },
+      { x: 95, y: 55 },
+      { x: 255, y: 55 },
+      { x: 255, y: 165 },
+      { x: 425, y: 165 },
+      { x: 425, y: 55 },
+      { x: 595, y: 55 },
+      { x: 595, y: 165 }
+    ];
+
+    function renderMazeSvg() {
+      const currentIdx = state.solved[2] ? 7 : state.s3Step;
+      const walker = MAZE_NODES[currentIdx];
+
+      // Cesta už prošlých úseků
+      const passedPoints = MAZE_NODES.slice(0, currentIdx + 1)
+        .map(p => `${p.x},${p.y}`)
+        .join(" ");
+
+      const fullPathPoints = MAZE_NODES.map(p => `${p.x},${p.y}`).join(" ");
+
+      // Pytle mouky tvořící stěny labyrintu
+      const sackWalls = [
+        { x: 155, y: 95 },
+        { x: 155, y: 145 },
+        { x: 320, y: 35 },
+        { x: 320, y: 85 },
+        { x: 490, y: 95 },
+        { x: 490, y: 145 }
+      ]
+        .map(
+          s => `
+          <g transform="translate(${s.x}, ${s.y})">
+            <rect x="0" y="0" width="44" height="38" rx="12" fill="#b08968" stroke="#5c3d24" stroke-width="2.5"/>
+            <path d="M10,0 Q22,10 34,0" fill="none" stroke="#5c3d24" stroke-width="2"/>
+            <text x="22" y="25" text-anchor="middle" font-size="15">🌾</text>
+          </g>`
+        )
+        .join("");
+
+      const nodesSvg = MAZE_NODES.map((pt, idx) => {
+        const isDone = state.solved[2] || idx < state.s3Step;
+        const isCurr = !state.solved[2] && idx === state.s3Step;
+        const fill = isDone ? "#16a34a" : isCurr ? "#f59e0b" : "#fffbeb";
+        const stroke = isDone ? "#14532d" : "#78350f";
+        const textFill = isDone || isCurr ? "#ffffff" : "#78350f";
+        return `
+          <g>
+            <circle cx="${pt.x}" cy="${pt.y}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="3"/>
+            <text x="${pt.x}" y="${pt.y + 5}" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="13" fill="${textFill}">${idx + 1}</text>
+          </g>
+        `;
+      }).join("");
+
+      document.getElementById("s3-labyrinth-box").innerHTML = `
+        <svg class="labyrinth-svg" viewBox="0 0 700 215" xmlns="http://www.w3.org/2000/svg">
+          <!-- Podlaha bludiště -->
+          <rect x="6" y="6" width="688" height="203" rx="14" fill="#f5e6c4" stroke="#8c5523" stroke-width="3"/>
+          <!-- Chodba bludiště -->
+          <polyline points="${fullPathPoints}" fill="none" stroke="#d6bc8b" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="${fullPathPoints}" fill="none" stroke="#fff9eb" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Prošlá zlatá stopa -->
+          <polyline points="${passedPoints}" fill="none" stroke="#4ade80" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Stěny z pytlů mouky -->
+          ${sackWalls}
+          <!-- Start a cílová vlajka -->
+          <text x="42" y="172" font-family="Rubik, sans-serif" font-weight="800" font-size="13" fill="#78350f">START</text>
+          <text x="652" y="172" text-anchor="middle" font-size="24">🏁</text>
+          <!-- Křižovatky 1–8 -->
+          ${nodesSvg}
+          <!-- Postavička detektiva v bludišti -->
+          <g transform="translate(${walker.x}, ${walker.y - 24})">
+            <circle cx="0" cy="0" r="15" fill="#2563eb" stroke="#ffffff" stroke-width="2.5"/>
+            <text x="0" y="5" text-anchor="middle" font-size="16">🧑🏽‍🌾</text>
+          </g>
+        </svg>
+      `;
+    }
+
     function renderStation3() {
       const stepObj = S3_STEPS[state.s3Step];
       document.getElementById("s3-step-label").textContent = String(state.s3Step + 1);
       document.getElementById("s3-sentence").innerHTML =
         `${stepObj.before}<span style="display:inline-block; padding:0 10px; margin:0 2px; background:#fde68a; border:2px dashed #b45309; border-radius:8px;">_</span>${stepObj.after}`;
 
-      // Vykreslení trasy bludiště
-      const track = document.getElementById("s3-track");
-      track.innerHTML = S3_STEPS.map((_, i) => {
-        let cls = "maze-step";
-        let icon = "🌾";
-        if (state.solved[2] || i < state.s3Step) {
-          cls += " passed";
-          icon = "✅";
-        } else if (i === state.s3Step) {
-          cls += " current";
-          icon = "🏮";
-        }
-        return `<div class="${cls}"><span>${icon}</span><span>${i + 1}</span></div>`;
-      }).join("");
+      renderMazeSvg();
 
       const choices = document.getElementById("s3-choices");
       choices.innerHTML = "";
@@ -2271,7 +2228,7 @@
         document.getElementById("s3-sentence").innerHTML =
           `${stepObj.before}<span style="color:#15803d; text-decoration:underline;">${stepObj.correct}</span>${stepObj.after}`;
         fb.className = "feedback-banner feedback-success";
-        fb.textContent = `✅ Správně! Píšeme „${stepObj.fullWord}“. Postupuješ dál!`;
+        fb.textContent = `✅ Správně! Píšeme „${stepObj.fullWord}“. Postupuješ bludištěm dál!`;
 
         setTimeout(() => {
           if (state.s3Step < S3_STEPS.length - 1) {
@@ -2280,15 +2237,15 @@
           } else {
             fb.textContent = "🎉 Prošel(a) jsi celým bludištěm! Získáváš číslici 8!";
             if (!state.solved[2]) {
-              markStationSolved(2, "Prošel(a) jsi bludištěm mezi pytli mouky až na konec!");
+              markStationSolved(2, "Prošel(a) jsi bludištěm mezi pytli mouky až k cíli!");
             }
             renderStation3();
           }
-        }, 700);
+        }, 650);
       } else {
         playTone("bad");
         btnEl.classList.add("shake");
-        setTimeout(() => btnEl.classList.remove("shake"), 420);
+        setTimeout(() => btnEl.classList.remove("shake"), 400);
         logMistake("3. Bludiště pytlů", `${stepObj.before}_${stepObj.after}`, letter, `${stepObj.correct} (${stepObj.fullWord})`);
 
         if (state.s3Step > 0 && !state.solved[2]) {
@@ -2296,7 +2253,7 @@
           renderStation3();
           const newFb = document.getElementById("s3-feedback");
           newFb.className = "feedback-banner feedback-error";
-          newFb.textContent = `❌ Chyba! Vracíš se o krok zpět. Zeptej se Klapače na nápovědu!`;
+          newFb.textContent = `❌ Narazil(a) jsi do pytle mouky! Vracíš se o zatáčku zpět.`;
         } else {
           fb.className = "feedback-banner feedback-error";
           fb.textContent = `❌ To není správné písmeno. Zkus druhé!`;
@@ -2363,13 +2320,12 @@
         state.s4Solved = true;
         renderStation4();
         fb.className = "feedback-banner feedback-success";
-        fb.innerHTML = "✅ Skvělá detektivní práce! Všechny 4 chyby opraveny: <strong>mlín → mlýn, nepline → neplyne, líže → lyže, peliněk → pelyněk</strong>.";
+        fb.innerHTML = "✅ Výborně! Opraveno: <strong>mlín → mlýn, nepline → neplyne, líže → lyže, peliněk → pelyněk</strong>.";
         if (!state.solved[3]) {
           markStationSolved(3, "Odhalil(a) jsi všechny 4 pravopisné chyby v účetní knize!");
         }
       } else {
         playTone("bad");
-        // Zvýrazníme špatně označená slova a zalogujeme chybu
         const wrongPicks = Array.from(state.s4Selected)
           .filter(idx => !S4_TOKENS[idx].isError)
           .map(idx => S4_TOKENS[idx].text);
@@ -2379,7 +2335,6 @@
         fb.className = "feedback-banner feedback-error";
         fb.textContent = `❌ Některé z označených slov je napsáno správně (${wrongPicks.join(", ")}). Odznač ho a hledej chyby po L!`;
 
-        // Krátké červené zablikání falešných označení
         const spans = document.querySelectorAll("#s4-book .ledger-word");
         state.s4Selected.forEach(idx => {
           if (!S4_TOKENS[idx].isError && spans[idx]) {
@@ -2390,26 +2345,72 @@
     }
 
     // =========================================================================
-    // STANOVIŠTĚ 5: MOUČNÁ VÁHA V MLÝNICI
+    // STANOVIŠTĚ 5: KOMPAKTNÍ KRÁSNÁ MOSAZNÁ VÁHA V MLÝNICI
     // =========================================================================
+    function renderBrassScaleSvg(balanced, rightWord) {
+      const tiltAngle = balanced ? 0 : -11;
+      const panCounterAngle = balanced ? 0 : 11;
+      const rightPanFill = balanced ? "#dcfce7" : "#fffbeb";
+      const rightPanStroke = balanced ? "#16a34a" : "#92400e";
+
+      document.getElementById("s5-scale-svg-box").innerHTML = `
+        <svg viewBox="0 0 420 155" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#92400e"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#78350f"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Podstavec a středový sloup -->
+          <rect x="135" y="138" width="150" height="12" rx="6" fill="#451a03"/>
+          <rect x="155" y="129" width="110" height="10" rx="5" fill="#78350f"/>
+          <rect x="203" y="28" width="14" height="104" rx="5" fill="url(#brassGrad)"/>
+          <circle cx="210" cy="24" r="10" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+
+          <!-- Naklánějící se vahadlo -->
+          <g transform="translate(210, 32) rotate(${tiltAngle})" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);">
+            <rect x="-135" y="-5" width="270" height="10" rx="5" fill="url(#brassGrad)" stroke="#451a03" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="7" fill="#fef08a" stroke="#78350f" stroke-width="2.5"/>
+
+            <!-- Levá miska (pytel mouky / hádanka) -->
+            <g transform="translate(-125, 0) rotate(${panCounterAngle})" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);">
+              <line x1="0" y1="0" x2="-36" y2="52" stroke="#92400e" stroke-width="2"/>
+              <line x1="0" y1="0" x2="36" y2="52" stroke="#92400e" stroke-width="2"/>
+              <path d="M-44,52 Q0,66 44,52 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+              <rect x="-24" y="24" width="48" height="28" rx="10" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+              <text x="0" y="43" text-anchor="middle" font-size="15">📜</text>
+            </g>
+
+            <!-- Pravá miska (závaží se slovem) -->
+            <g transform="translate(125, 0) rotate(${panCounterAngle})" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);">
+              <line x1="0" y1="0" x2="-36" y2="52" stroke="#92400e" stroke-width="2"/>
+              <line x1="0" y1="0" x2="36" y2="52" stroke="#92400e" stroke-width="2"/>
+              <path d="M-44,52 Q0,66 44,52 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+              ${
+                rightWord
+                  ? `<rect x="-42" y="24" width="84" height="28" rx="9" fill="${rightPanFill}" stroke="${rightPanStroke}" stroke-width="2.5"/>
+                     <text x="0" y="43" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="13" fill="#14532d">${rightWord}</text>`
+                  : `<text x="0" y="44" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#92400e">?</text>`
+              }
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
     function renderStation5() {
       state.s5Locked = false;
       const item = S5_RIDDLES[state.s5Index];
       document.getElementById("s5-header").textContent = `5. Moučná váha v mlýnici (${state.s5Index + 1}/${S5_RIDDLES.length})`;
-      document.getElementById("s5-riddle").textContent = item.riddle;
+      document.getElementById("s5-riddle").textContent = `📜 ${item.riddle}`;
 
-      const beam = document.getElementById("s5-beam");
-      const rightPan = document.getElementById("s5-right-pan");
-      const rightLabel = document.getElementById("s5-right-label");
-
-      beam.classList.remove("balanced");
-      rightPan.classList.remove("right-filled");
-      rightLabel.textContent = "? Prázdná miska";
+      renderBrassScaleSvg(false, null);
 
       const weightsEl = document.getElementById("s5-weights");
       weightsEl.innerHTML = "";
 
-      // Promícháme zobrazení 3 možností
       const indexedOptions = shuffle(item.options.map((text, idx) => ({ text, isCorrect: idx === item.correct })));
 
       indexedOptions.forEach(opt => {
@@ -2424,7 +2425,7 @@
       fb.className = "feedback-banner feedback-neutral";
       fb.textContent = state.solved[4]
         ? "✅ Moučná váha už je vyvážená!"
-        : "Vyber závaží se správným slovem.";
+        : "Vyber správné závaží a vyvaž misky vah!";
     }
 
     function handleStation5Weight(opt, btnEl) {
@@ -2436,9 +2437,7 @@
         state.s5Locked = true;
         playTone("ok");
 
-        document.getElementById("s5-beam").classList.add("balanced");
-        document.getElementById("s5-right-pan").classList.add("right-filled");
-        document.getElementById("s5-right-label").textContent = `✅ ${opt.text}`;
+        renderBrassScaleSvg(true, opt.text);
 
         fb.className = "feedback-banner feedback-success";
         fb.textContent = `✅ Váha se srovnala! Správná odpověď je „${opt.text}“.`;
@@ -2458,7 +2457,7 @@
       } else {
         playTone("bad");
         btnEl.classList.add("shake");
-        setTimeout(() => btnEl.classList.remove("shake"), 420);
+        setTimeout(() => btnEl.classList.remove("shake"), 400);
         fb.className = "feedback-banner feedback-error";
         fb.textContent = `❌ Závaží „${opt.text}“ váhu nevyrovnalo! Zkus jiné slovo.`;
         logMistake("5. Moučná váha", item.riddle, opt.text, item.options[item.correct]);
@@ -2507,7 +2506,7 @@
         playTone("bad");
         inputs.forEach(i => {
           i.classList.add("shake");
-          setTimeout(() => i.classList.remove("shake"), 420);
+          setTimeout(() => i.classList.remove("shake"), 400);
         });
         fb.className = "feedback-banner feedback-error";
         fb.textContent = "❌ Nesprávný kód! Zkontroluj získané číslice v horní liště.";
@@ -2522,18 +2521,18 @@
 
       const box = document.getElementById("diploma-practice-box");
       if (state.mistakes.length === 0) {
-        box.innerHTML = `<div style="text-align:center; color:#15803d; font-weight:800; font-size:1.05rem;">🌟 Úžasné! Celým mlýnem jsi prošel(a) úplně bez jediné chyby!</div>`;
+        box.innerHTML = `<div style="text-align:center; color:#15803d; font-weight:800; font-size:1.02rem;">🌟 Úžasné! Celým mlýnem jsi prošel(a) úplně bez jediné chyby!</div>`;
       } else {
         const itemsHtml = state.mistakes
           .map(
-            m => `<li style="margin-bottom:6px;"><strong>[${m.station}]</strong> ${m.detail} → napsáno <span style="color:#dc2626; text-decoration:line-through;">${m.wrong}</span>, správně: <strong style="color:#15803d;">${m.correct}</strong></li>`
+            m => `<li style="margin-bottom:5px;"><strong>[${m.station}]</strong> ${m.detail} → napsáno <span style="color:#dc2626; text-decoration:line-through;">${m.wrong}</span>, správně: <strong style="color:#15803d;">${m.correct}</strong></li>`
           )
           .join("");
         box.innerHTML = `
-          <div style="font-family:'Fredoka',sans-serif; font-weight:700; color:#78350f; margin-bottom:8px;">
+          <div style="font-family:'Rubik',sans-serif; font-weight:700; color:#78350f; margin-bottom:6px;">
             📝 Slova a úkoly k zopakování (${state.mistakes.length}):
           </div>
-          <ul style="padding-left:20px; font-size:0.95rem; color:#2c1a0e; max-height:190px; overflow-y:auto;">${itemsHtml}</ul>
+          <ul style="padding-left:20px; font-size:0.92rem; color:#2a180b; max-height:170px; overflow-y:auto;">${itemsHtml}</ul>
         `;
       }
 
@@ -2593,7 +2592,6 @@
       navigateTo("intro");
     }
 
-    // Start aplikace
     window.addEventListener("DOMContentLoaded", () => {
       initAssets();
       initPadlockInputs();
