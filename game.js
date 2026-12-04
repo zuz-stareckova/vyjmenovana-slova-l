@@ -1,6 +1,7 @@
 /* === STAV HRY === */
 const state = {
   playerName: "Mlynářský učeň",
+  classCode: "",
   completed: { 1: false, 2: false, 3: false, 4: false, 5: false },
   currentStation: 0,
   currentHint: "Klikni na kterékoliv ze 5 stanovišť na mapě mlýna a získej všechny číslice kódu k truhle!",
@@ -48,9 +49,19 @@ function toggleSound() {
 /* === NAVIGACE MEZI OBRAZOVKAMI === */
 function startGame() {
   const input = document.getElementById("player-name").value.trim();
+  const codeEl = document.getElementById("class-code");
+  const code = codeEl ? codeEl.value.trim().toUpperCase() : "";
+
   if (input) state.playerName = input;
+  if (code) state.classCode = code;
+
   const badge = document.getElementById("player-badge");
-  if (badge) badge.textContent = state.playerName;
+  if (badge) {
+    badge.textContent = state.classCode
+      ? `${state.playerName} (${state.classCode})`
+      : state.playerName;
+  }
+
   document.getElementById("screen-intro").classList.add("hidden");
   document.getElementById("top-bar").classList.remove("hidden");
   showMap();
@@ -63,6 +74,8 @@ function showMap() {
   document.getElementById("screen-station").classList.add("hidden");
   document.getElementById("screen-victory").classList.add("hidden");
   document.getElementById("screen-map").classList.remove("hidden");
+  const backBtn = document.getElementById("btn-back-map");
+    if (backBtn) backBtn.classList.add("hidden");
 
   let count = 0;
   for (let i = 1; i <= 5; i++) {
@@ -148,6 +161,8 @@ const stationConfigs = {
 };
 
 function openStation(id) {
+  const backBtn = document.getElementById("btn-back-map");
+    if (backBtn) backBtn.classList.remove("hidden");
   state.currentStation = id;
   const cfg = stationConfigs[id];
   if (!cfg) return;
@@ -721,4 +736,15 @@ function showVictory() {
       ? "🌟 Perfektní výkon bez jediné chyby!"
       : `Celkem opravených zádrhelů po cestě: ${state.mistakes}`;
   playSuccess();
+}
+
+
+function toggleVodnikHint() {
+  const bubble = document.getElementById("vodnik-bubble");
+  const hintEl = document.getElementById("klapac-hint");
+  if (!bubble) return;
+  if (hintEl && state && state.currentHint) {
+    hintEl.textContent = state.currentHint;
+  }
+  bubble.classList.toggle("hidden");
 }

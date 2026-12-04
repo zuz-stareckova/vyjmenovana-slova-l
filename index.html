@@ -14,8 +14,7 @@
   <!-- HORNÍ LIŠTA -->
   <header id="top-bar" class="top-bar hidden">
     <button id="btn-back-map" class="btn-wood btn-small" onclick="showMap()">⬅ Zpět na mapu mlýna</button>
-
-    <div class="code-lock-bar" title="Získané číslice kódu k truhle">
+    <button id="btn-back-map" class="btn-back invisible-slot" onclick="showMap()">⬅ Zpět na mapu mlýna</button>    <div class="code-lock-bar" title="Získané číslice kódu k truhle">
       <span class="lock-title">🔐 Kód:</span>
       <span class="code-digit" id="digit-1">?</span>
       <span class="code-digit" id="digit-2">?</span>
@@ -37,6 +36,7 @@
   <section id="screen-intro" class="screen intro-hero">
     <div class="intro-overlay"></div>
     <div class="intro-card">
+      <img src="ikona_vodnik.png" alt="Vodník Klapač" class="intro-vodnik" />
       <div class="intro-badge">✨ Pohádková úniková hra pro 3. třídu ✨</div>
       <h1>Tajemství starého<br>vodního mlýna</h1>
       <p class="intro-story">
@@ -45,8 +45,9 @@
       </p>
 
       <div class="intro-form">
-        <label for="player-name">Jak se jmenuješ, mladý mlynáři?</label>
+        <label for="player-name">Jak se jmenuješ, mladý mlynáři nebo mlynářko?</label>
         <input type="text" id="player-name" placeholder="Napiš své jméno (např. Anička, Honzík)..." maxlength="25" />
+        <input type="text" id="class-code" placeholder="Kód třídy (nepovinné)" maxlength="15" />
         <button class="btn-primary btn-large" onclick="startGame()">Vstoupit do mlýna 🌊</button>
       </div>
     </div>
@@ -57,12 +58,15 @@
     <div class="map-wrapper">
       <img src="mlyn_mapa.jpg" alt="Mapa starého vodního mlýna" class="map-bg" />
 
-      <div class="guide-bubble">
-        <img src="vodnik.jpg" alt="Vodník Klapač" class="guide-avatar-img" />
-        <div class="guide-text">
+     <div class="map-vodnik-widget">
+        <div id="vodnik-bubble" class="vodnik-bubble hidden">
+          <button class="bubble-close" onclick="toggleVodnikHint()" aria-label="Zavřít">×</button>
           <strong>Vodník Klapač:</strong>
-          <span id="klapac-hint">Klikni na kterékoliv ze 5 stanovišť na mapě mlýna a získej všechny číslice kódu!</span>
+          <p id="klapac-hint">Klikni na kterékoliv ze 5 stanovišť na mapě mlýna a získej všechny číslice kódu!</p>
         </div>
+        <button class="vodnik-avatar-btn" onclick="toggleVodnikHint()" title="Klikni pro radu vodníka Klapače">
+          <img src="ikona_vodnik.png" alt="Vodník Klapač" />
+        </button>
       </div>
 
       <button class="map-pin" id="pin-1" style="top: 26%; left: 22%;" onclick="openStation(1)">
@@ -112,7 +116,7 @@
 
       <button class="map-pin chest-pin locked" id="pin-chest" style="top: 82%; left: 50%;" onclick="openChestModal()">
         <div class="pin-circle chest-circle">
-          <img src="poklad_zamek.jpg" alt="Truhla s pokladem a zámkem" />
+          <img src="poklad_zamek.png" alt="Truhla s pokladem a zámkem" />
         </div>
         <span class="pin-label" id="chest-label">🔒 Truhla s pokladem (0/5)</span>
       </button>
