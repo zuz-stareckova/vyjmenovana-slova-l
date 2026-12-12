@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Přehled výsledků – Tajemství starého vodního mlýna (po L)</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        background: #f8fafc;
+        color: #1e293b;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        margin: 0;
+        padding: 20px;
+      }
+      .teacher-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      }
+      .teacher-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+      }
+      .teacher-header h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #0f172a;
+      }
+      .teacher-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .teacher-controls select,
+      .teacher-controls input {
+        padding: 8px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.95rem;
+      }
+      .btn-refresh {
+        background: #0284c7;
+        color: #fff;
+        border: none;
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-refresh:hover {
+        background: #0369a1;
+      }
+      .btn-back {
+        background: #e2e8f0;
+        color: #1e293b;
+        text-decoration: none;
+        padding: 9px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .table-scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      tr:hover td {
+        background: #f8fafc;
+      }
+      .badge-ok {
+        background: #dcfce7;
+        color: #166534;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+      .badge-warn {
+        background: #fef3c7;
+        color: #92400e;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+      .badge-hint {
+        background: #e0f2fe;
+        color: #075985;
+        padding: 3px 8px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: inline-block;
+      }
+      .status-msg {
+        text-align: center;
+        padding: 30px;
+        color: #64748b;
+        font-size: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="teacher-wrap">
+      <div class="teacher-header">
+        <div>
+          <h1>📊 Výsledky žáků – Vyjmenovaná slova po L</h1>
+          <div style="color: #64748b; font-size: 0.9rem; margin-top: 4px">
+            Tajemství starého vodního mlýna (3. třída, 4. třída i Trenažér)
+          </div>
+        </div>
+        <div class="teacher-controls">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Hledat jméno nebo kód..."
+            oninput="renderTable()"
+          />
+          <select id="level-filter" onchange="renderTable()">
+            <option value="ALL">Všechny verze hry</option>
+            <option value="3. třída">3. třída (základní)</option>
+            <option value="4. třída">4. třída (rozšířená)</option>
+            <option value="trenažér">Domácí trenažér</option>
+          </select>
+          <button class="btn-refresh" onclick="loadResults()">
+            🔄 Obnovit
+          </button>
+          <a href="index.html" class="btn-back">⬅ Zpět na rozcestník</a>
+        </div>
+      </div>
+
+      <div id="status-box" class="status-msg">
+        ⏳ Načítám výsledky z Google Tabulky...
+      </div>
+
+      <div class="table-scroll" id="table-container" style="display: none">
+        <table>
+          <thead>
+            <tr>
+              <th>Datum a čas</th>
+              <th>Kód</th>
+              <th>Jméno a verze</th>
+              <th>Čas</th>
+              <th>Chyby</th>
+              <th>St. 1</th>
+              <th>St. 2</th>
+              <th>St. 3</th>
+              <th>St. 4</th>
+              <th>St. 5</th>
+              <th>Nápověda</th>
+              <th>Konkrétní chyby</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      const SHEETS_API_URL =
+        "https://script.google.com/macros/s/AKfycbzY0j5uu8l4lt_9fe27_0h5uXV-FxHE_HVaiBjB13b5CFvBn99YKmDzfSET6CEPd-Qcrw/exec";
+
+      let allResults = [];
+
+      function formatDate(raw) {
+        if (!raw) return "";
+        const d = new Date(raw);
+        if (isNaN(d.getTime())) return String(raw);
+        return d.toLocaleString("cs-CZ", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+
+      async function loadResults() {
+        const statusBox = document.getElementById("status-box");
+        const tableContainer = document.getElementById("table-container");
+        statusBox.style.display = "block";
+        statusBox.textContent = "⏳ Načítám výsledky z Google Tabulky...";
+        tableContainer.style.display = "none";
+
+        try {
+          const res = await fetch(`${SHEETS_API_URL}?action=results`);
+          const data = await res.json();
+          allResults = (data.results || []).reverse(); // nejnovější nahoře
+          renderTable();
+        } catch (e) {
+          statusBox.textContent =
+            "❌ Nepodařilo se načíst výsledky. Zkontroluj připojení nebo nasazení Apps Scriptu.";
+        }
+      }
+
+      function renderTable() {
+        const statusBox = document.getElementById("status-box");
+        const tableContainer = document.getElementById("table-container");
+        const tbody = document.getElementById("results-body");
+        const query = document
+          .getElementById("search-input")
+          .value.trim()
+          .toLowerCase();
+        const level = document.getElementById("level-filter").value;
+
+        const filtered = allResults.filter((r) => {
+          const nameStr = String(r.name || "").toLowerCase();
+          const codeStr = String(r.code || "").toLowerCase();
+          const matchText =
+            !query || nameStr.includes(query) || codeStr.includes(query);
+          const matchLevel =
+            level === "ALL" || nameStr.includes(level.toLowerCase());
+          return matchText && matchLevel;
+        });
+
+        if (filtered.length === 0) {
+          statusBox.style.display = "block";
+          statusBox.textContent =
+            "Zatím zde nejsou žádné výsledky odpovídající filtru.";
+          tableContainer.style.display = "none";
+          return;
+        }
+
+        statusBox.style.display = "none";
+        tableContainer.style.display = "block";
+
+        tbody.innerHTML = filtered
+          .map((r) => {
+            const mistakes = Number(r.totalMistakes || 0);
+            const badgeCls = mistakes === 0 ? "badge-ok" : "badge-warn";
+            return `
+              <tr>
+                <td style="white-space: nowrap">${formatDate(r.timestamp)}</td>
+                <td><strong>${r.code || ""}</strong></td>
+                <td>${r.name || ""}</td>
+                <td style="white-space: nowrap">${r.time || ""}</td>
+                <td><span class="${badgeCls}">${mistakes}</span></td>
+                <td>${r.m1 ?? 0}</td>
+                <td>${r.m2 ?? 0}</td>
+                <td>${r.m3 ?? 0}</td>
+                <td>${r.m4 ?? 0}</td>
+                <td>${r.m5 ?? 0}</td>
+                <td><span class="badge-hint">${r.hints || "0×"}</span></td>
+                <td style="max-width: 260px; font-size: 0.85rem; color: #475569">${r.details || "—"}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      document.addEventListener("DOMContentLoaded", loadResults);
+    </script>
+  </body>
+</html>

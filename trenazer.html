@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Tajemství starého vodního mlýna (Domácí trenažér) – Vyjmenovaná slova po L
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&family=Rubik:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HORNÍ LIŠTA -->
+    <header id="top-bar" class="top-bar hidden">
+      <div class="top-left">
+        <span class="game-title">
+          <img src="ikona_vodnik.png" alt="Mlýn" class="title-icon" />
+          Tajemství starého vodního mlýna (Trenažér)
+        </span>
+        <button
+          id="btn-back-map"
+          class="btn-wood btn-small invisible-slot"
+          onclick="showMap()"
+        >
+          🗺️ Mapa mlýna
+        </button>
+      </div>
+
+      <div class="code-lock-bar" title="Nasbírané hvězdičky za splněné sady">
+        <span class="lock-title">⭐ Splněné sady:</span>
+        <span
+          class="code-digit unlocked"
+          id="stars-count"
+          style="width: auto; padding: 0 12px"
+          >0</span
+        >
+      </div>
+
+      <div class="top-actions">
+        <span id="player-badge" class="player-tag">Mlynářský učeň</span>
+        <button
+          class="btn-wood btn-small"
+          onclick="finishTrainer()"
+          title="Uložit výsledky a zobrazit diplom"
+        >
+          🏆 Diplom
+        </button>
+        <button
+          id="btn-sound"
+          class="btn-wood btn-small"
+          onclick="toggleSound()"
+          title="Zapnout/vypnout zvuky"
+        >
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- PEVNÉ TLAČÍTKO NA ROZCESTNÍK VLEVO DOLE -->
+    <a href="index.html" class="back-to-hub" id="hub-floating-btn"
+      >⬅ Rozcestník</a
+    >
+
+    <!-- 1. ÚVODNÍ OBRAZOVKA -->
+    <section id="screen-intro" class="screen intro-hero">
+      <div class="intro-overlay"></div>
+      <div class="intro-card">
+        <img src="ikona_vodnik.png" alt="Vodník Klapač" class="intro-vodnik" />
+        <div class="intro-badge">
+          ⭐ Volné procvičování • Domácí trenažér ⭐
+        </div>
+        <h1>Mlynářský trenažér<br />slov po L</h1>
+        <p class="intro-story">
+          Vyber si libovolnou minihru ve mlýně, sbírej hvězdičky a procvičuj
+          <strong>vyjmenovaná a příbuzná slova po L</strong> vlastním tempem.
+          Každé spuštění namíchá novou sadu vět a slov!
+        </p>
+
+        <div class="intro-form">
+          <label for="player-name"
+            >Jak se jmenuješ, mladý mlynáři nebo mlynářko?</label
+          >
+          <input
+            type="text"
+            id="player-name"
+            placeholder="Napiš své jméno (např. Anička, Honzík)..."
+            maxlength="25"
+          />
+          <input
+            type="text"
+            id="class-code"
+            placeholder="🔑 Přístupový kód"
+            maxlength="20"
+            autocomplete="off"
+          />
+          <div id="login-error" class="login-error hidden"></div>
+          <button class="btn-primary btn-large" onclick="verifyAndStartGame()">
+            Spustit trenažér ⭐
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HLAVNÍ MAPA MLÝNA -->
+    <section id="screen-map" class="screen hidden">
+      <div class="map-wrapper">
+        <img
+          src="mlyn_mapa.jpg"
+          alt="Mapa starého vodního mlýna"
+          class="map-bg"
+        />
+
+        <button
+          class="map-pin"
+          id="pin-1"
+          style="top: 26%; left: 22%"
+          onclick="openStation(1)"
+        >
+          <div class="pin-circle">
+            <img
+              src="ikona_zrcadla.png"
+              alt="Zrcadlová síň"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <span class="pin-fallback">🪞</span>
+          </div>
+          <span class="pin-label" id="label-1">1. Zrcadlová síň (0 ⭐)</span>
+        </button>
+
+        <button
+          class="map-pin"
+          id="pin-2"
+          style="top: 24%; left: 74%"
+          onclick="openStation(2)"
+        >
+          <div class="pin-circle">
+            <img
+              src="ikona_truhlicky.png"
+              alt="Truhličky pokladů"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <span class="pin-fallback">🧰</span>
+          </div>
+          <span class="pin-label" id="label-2"
+            >2. Truhličky pokladů (0 ⭐)</span
+          >
+        </button>
+
+        <button
+          class="map-pin"
+          id="pin-3"
+          style="top: 56%; left: 48%"
+          onclick="openStation(3)"
+        >
+          <div class="pin-circle">
+            <img
+              src="ikona_pytle.png"
+              alt="Bludiště mezi pytli"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <span class="pin-fallback">🌾</span>
+          </div>
+          <span class="pin-label" id="label-3"
+            >3. Bludiště mezi pytli (0 ⭐)</span
+          >
+        </button>
+
+        <button
+          class="map-pin"
+          id="pin-4"
+          style="top: 76%; left: 24%"
+          onclick="openStation(4)"
+        >
+          <div class="pin-circle">
+            <img
+              src="ikona_lupa.png"
+              alt="Účetní kniha"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <span class="pin-fallback">🔍</span>
+          </div>
+          <span class="pin-label" id="label-4">4. Mlynářova kniha (0 ⭐)</span>
+        </button>
+
+        <button
+          class="map-pin"
+          id="pin-5"
+          style="top: 74%; left: 75%"
+          onclick="openStation(5)"
+        >
+          <div class="pin-circle">
+            <img
+              src="ikona_vaha.png"
+              alt="Moučná váha"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <span class="pin-fallback">⚖️</span>
+          </div>
+          <span class="pin-label" id="label-5">5. Moučná váha (0 ⭐)</span>
+        </button>
+
+        <!-- MÍSTO ZAMČENÉ TRUHLY JE TLAČÍTKO PRO UKONČENÍ A DIPLOM -->
+        <button
+          class="map-pin chest-pin ready"
+          id="pin-chest"
+          style="top: 82%; left: 50%"
+          onclick="finishTrainer()"
+        >
+          <div class="pin-circle chest-circle">
+            <img src="poklad_zamek.png" alt="Diplom a výsledky" />
+          </div>
+          <span class="pin-label" id="chest-label"
+            >🏆 Ukončit a zobrazit diplom</span
+          >
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. OBRAZOVKA STANOVIŠŤ -->
+    <section id="screen-station" class="screen hidden">
+      <div id="station-bg" class="station-bg"></div>
+      <div class="station-container">
+        <div class="station-header">
+          <h2 id="station-title">Název stanoviště</h2>
+          <p id="station-desc" class="station-desc">Zadání úkolu</p>
+        </div>
+        <div id="station-body" class="station-body"></div>
+        <div id="station-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- SPOLEČNÝ VODNÍK S BUBLINOU NÁPOVĚDY -->
+    <div id="vodnik-widget" class="map-vodnik-widget hidden">
+      <div id="vodnik-bubble" class="vodnik-bubble hidden">
+        <button
+          class="bubble-close"
+          onclick="toggleVodnikHint()"
+          aria-label="Zavřít"
+        >
+          ×
+        </button>
+        <strong>Vodník Klapač:</strong>
+        <p id="klapac-hint">
+          Vyber si libovolnou minihru na mapě mlýna a sbírej hvězdičky!
+        </p>
+      </div>
+      <button
+        class="vodnik-avatar-btn"
+        onclick="toggleVodnikHint()"
+        title="Klikni pro radu vodníka Klapače"
+      >
+        <img src="ikona_vodnik.png" alt="Vodník Klapač" />
+      </button>
+    </div>
+
+    <!-- 4. VÍTĚZNÝ DIPLOM TRENAŽÉRU -->
+    <section id="screen-victory" class="screen intro-hero hidden">
+      <div class="intro-overlay"></div>
+      <div class="diploma-card">
+        <div class="diploma-seal">🏆</div>
+        <h2>Skvělý trénink ve mlýně!</h2>
+        <p class="diploma-subtitle">Diplom z domácího trenažéru slov po L</p>
+        <div id="diploma-name" class="diploma-player">Jméno</div>
+        <p class="diploma-text">
+          Poctivě jsi procvičil vyjmenovaná a příbuzná slova po
+          <strong>L</strong>
+          v Mlynářském trenažéru vodníka Klapače.
+        </p>
+        <div id="diploma-stats" class="diploma-stats"></div>
+        <div
+          class="no-print"
+          style="
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+          "
+        >
+          <button class="btn-wood" onclick="window.print()">
+            🖨️ Vytisknout diplom
+          </button>
+          <button class="btn-primary" onclick="backToTrainerMap()">
+            Pokračovat v tréninku ⭐
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <script src="game-trenazer.js"></script>
+  </body>
+</html>

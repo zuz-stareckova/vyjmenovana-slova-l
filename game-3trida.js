@@ -1,0 +1,1398 @@
+const SHEETS_API_URL =
+  "https://script.google.com/macros/s/AKfycbzY0j5uu8l4lt_9fe27_0h5uXV-FxHE_HVaiBjB13b5CFvBn99YKmDzfSET6CEPd-Qcrw/exec";
+const IS_DEMO = new URLSearchParams(window.location.search).get("demo") === "1";
+const GAME_LEVEL_LABEL = "Po L – 3. třída (základní)";
+
+/* === STAV HRY === */
+const state = {
+  accessCode: "",
+  studentName: "",
+  startTime: null,
+  currentStation: 0,
+  mistakesByStation: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+  mistakeDetails: [],
+  playerName: "Mlynářský učeň",
+  classCode: "",
+  completed: { 1: false, 2: false, 3: false, 4: false, 5: false },
+  currentHint:
+    "Klikni na kterékoliv ze 5 stanovišť na mapě mlýna a získej všechny číslice kódu k truhle!",
+  soundOn: true,
+  mistakes: 0,
+  hintsUsed: 0,
+  hintsByStation: { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+  hintDetails: [],
+};
+
+/* === KÓDY STANOVIŠŤ === */
+const stationCodes = { 1: "6", 2: "2", 3: "8", 4: "5", 5: "1" };
+
+/* === ZVUKOVÉ EFEKTY (Web Audio API) === */
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playTone(freq, type = "sine", duration = 0.18) {
+  if (!state.soundOn) return;
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioCtx.currentTime + duration,
+  );
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function playSuccess() {
+  playTone(523.25, "triangle", 0.14);
+  setTimeout(() => playTone(659.25, "triangle", 0.14), 120);
+  setTimeout(() => playTone(783.99, "triangle", 0.25), 240);
+}
+
+function playError() {
+  playTone(210, "sawtooth", 0.25);
+}
+
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  const btn = document.getElementById("btn-sound");
+  if (btn) btn.textContent = state.soundOn ? "🔊" : "🔇";
+}
+
+/* === NAVIGACE MEZI OBRAZOVKAMI === */
+function startGame() {
+  const input = document.getElementById("player-name").value.trim();
+  const codeEl = document.getElementById("class-code");
+  const code = codeEl ? codeEl.value.trim().toUpperCase() : "";
+
+  if (input) state.playerName = input;
+  if (code) state.classCode = code;
+
+  const badge = document.getElementById("player-badge");
+  if (badge) {
+    badge.textContent = state.classCode
+      ? `${state.playerName} (${state.classCode})`
+      : state.playerName;
+  }
+
+  document.getElementById("screen-intro").classList.add("hidden");
+  document.getElementById("top-bar").classList.remove("hidden");
+  showMap();
+  playSuccess();
+}
+
+function showMap() {
+  state.currentStation = 0;
+  state.currentHint =
+    "Klikni na kterékoliv ze 5 stanovišť na mapě mlýna. Za každé splněné stanoviště se ti nahoře odemkne jedna číslice kódu k truhle!";
+  document.getElementById("screen-station").classList.add("hidden");
+  document.getElementById("screen-victory").classList.add("hidden");
+  document.getElementById("screen-map").classList.remove("hidden");
+  const backBtn = document.getElementById("btn-back-map");
+  const vodnikWidget = document.getElementById("vodnik-widget");
+  if (vodnikWidget) vodnikWidget.classList.remove("hidden");
+
+  const bubble = document.getElementById("vodnik-bubble");
+  if (bubble) bubble.classList.add("hidden");
+  if (backBtn) backBtn.classList.add("invisible-slot");
+
+  let count = 0;
+  for (let i = 1; i <= 5; i++) {
+    const pin = document.getElementById(`pin-${i}`);
+    const digitEl = document.getElementById(`digit-${i}`);
+    if (state.completed[i]) {
+      count++;
+      if (pin) {
+        pin.classList.add("done");
+        const chk = pin.querySelector(".pin-check");
+        if (chk) chk.classList.remove("hidden");
+      }
+      if (digitEl) {
+        digitEl.textContent = stationCodes[i];
+        digitEl.classList.add("unlocked");
+      }
+    }
+  }
+
+  const chestPin = document.getElementById("pin-chest");
+  const chestLabel = document.getElementById("chest-label");
+  const hintEl = document.getElementById("klapac-hint");
+
+  if (count === 5) {
+    if (chestPin) {
+      chestPin.classList.remove("locked");
+      chestPin.classList.add("ready");
+    }
+    if (chestLabel) chestLabel.textContent = "🔓 Odemknout poklad! (5/5)";
+    if (hintEl)
+      hintEl.textContent =
+        "Hurá! Máš všech 5 číslic kódu (6-2-8-5-1). Klikni na truhlu s pokladem a odemkni ji!";
+  } else {
+    if (chestLabel)
+      chestLabel.textContent = `🔒 Truhla s pokladem (${count}/5)`;
+  }
+}
+
+function completeStation(id) {
+  state.completed[id] = true;
+  const digitEl = document.getElementById(`digit-${id}`);
+  if (digitEl) {
+    digitEl.textContent = stationCodes[id];
+    digitEl.classList.add("unlocked");
+  }
+  playSuccess();
+
+  const box = document.getElementById("station-feedback");
+  if (box) {
+    box.innerHTML = `
+      <div>🎉 Výborně! Získal jsi číslici <strong>${stationCodes[id]}</strong> do kódu k truhle!</div>
+      <button class="btn-primary" style="margin-top: 12px;" onclick="showMap()">Pokračovat na mapu mlýna ➡</button>
+    `;
+    box.className = "feedback-box ok";
+    box.classList.remove("hidden");
+  }
+}
+
+function showFeedback(text, isOk) {
+  const box = document.getElementById("station-feedback");
+  if (!box) return;
+  box.textContent = text;
+  box.className = "feedback-box " + (isOk ? "ok" : "err");
+  box.classList.remove("hidden");
+}
+
+/* === OTEVŘENÍ JEDNOTLIVÝCH STANOVIŠŤ === */
+const stationConfigs = {
+  1: {
+    title: "1. Zrcadlová síň",
+    desc: "Klikni na kouzelné zrcadlo se správně napsaným slovem do věty.",
+    bg: "mlyn_zrcadla.jpg",
+  },
+  2: {
+    title: "2. Truhličky pokladů",
+    desc: "Roztřiď kartičky se slovy do správné truhličky (nebo chytáky do koše)!",
+    bg: "mlyn_pytle.jpg",
+  },
+  3: {
+    title: "3. Bludiště mezi pytli mouky",
+    desc: "Vyber správnou větu na rozcestí a doveď mlynáře k pokladu!",
+    bg: "mlyn_puda.jpg",
+  },
+  4: {
+    title: "4. Mlynářova účetní kniha",
+    desc: "V každém dopise jsou 3 pravopisné chyby. Klikni na chybně napsaná slova a dopis zkontroluj!",
+    bg: "mlyn_stul.jpg",
+  },
+  5: {
+    title: "5. Moučná váha",
+    desc: "Vyvaž misku správným pytlem mouky podle hádanky.",
+    bg: "mlyn_vaha.jpg",
+  },
+};
+
+function openStation(id) {
+  state.currentStation = id;
+  const backBtn = document.getElementById("btn-back-map");
+  const vodnikWidget = document.getElementById("vodnik-widget");
+  if (vodnikWidget) vodnikWidget.classList.remove("hidden");
+
+  const bubble = document.getElementById("vodnik-bubble");
+  if (bubble) bubble.classList.add("hidden");
+
+  if (backBtn) backBtn.classList.remove("invisible-slot");
+  const cfg = stationConfigs[id];
+  if (!cfg) return;
+
+  document.getElementById("screen-map").classList.add("hidden");
+  document.getElementById("screen-station").classList.remove("hidden");
+  document.getElementById("station-feedback").classList.add("hidden");
+
+  document.getElementById("station-title").textContent = cfg.title;
+  document.getElementById("station-desc").textContent = cfg.desc;
+  document.getElementById("station-bg").style.backgroundImage =
+    `url('${cfg.bg}')`;
+
+  const body = document.getElementById("station-body");
+  body.innerHTML = "";
+
+  if (id === 1) renderMirrors(body);
+  if (id === 2) renderChests(body);
+  if (id === 3) renderMaze(body);
+  if (id === 4) renderBook(body);
+  if (id === 5) renderScale(body);
+}
+
+/* === MINIHRA 1: ZRCADLOVÁ SÍŇ (6 ZÁKLADNÍCH VĚT PRO 3. TŘÍDU) === */
+function renderMirrors(container) {
+  const questions = [
+    {
+      sentence: "Na podzim začalo ze stromů opadávat ___.",
+      options: ["listí", "lystí"],
+      correct: "listí",
+      hint: "Slovo „listí“ (od slova list) není vyjmenované slovo po L, proto píšeme měkké I.",
+    },
+    {
+      sentence: "Z dálky bylo v lese ___ veselé zpívání ptáků.",
+      options: ["slíšet", "slyšet"],
+      correct: "slyšet",
+      hint: "„Slyšet“ je hned první vyjmenované slovo po L, proto píšeme tvrdé Y.",
+    },
+    {
+      sentence: "Na obloze se během bouřky silně ___.",
+      options: ["blýská", "blíská"],
+      correct: "blýská",
+      hint: "Slovo „blýskat se“ patří mezi vyjmenovaná slova po L, proto píšeme tvrdé Ý.",
+    },
+    {
+      sentence: "V zimě jsme sjížděli kopec na nových ___.",
+      options: ["lyžích", "ližích"],
+      correct: "lyžích",
+      hint: "Slovo „lyže“ je vyjmenované slovo po L, proto ve slově „lyžích“ píšeme tvrdé Y.",
+    },
+    {
+      sentence: "Včely na rozkvetlé louce sbírají sladký ___.",
+      options: ["pyl", "pil"],
+      correct: "pyl",
+      hint: "Květový „pyl“ je vyjmenované slovo po L (tvrdé Y), zatímco „pil“ je od slova pít vodu (měkké I).",
+    },
+    {
+      sentence: "Mlynář začal v mlýnici ___ čerstvé obilí.",
+      options: ["mlít", "mlýt"],
+      correct: "mlít",
+      hint: "Pozor na chyták! Stavba je „mlýn“ (tvrdé Ý), ale činnost „mlít“ obilí se píše s měkkým Í!",
+    },
+  ];
+  let idx = 0;
+
+  function draw() {
+    const q = questions[idx];
+    state.currentHint = q.hint;
+    container.innerHTML = `
+      <div class="mirror-sentence-box">
+        <div class="step-counter">Slovo ${idx + 1} z ${questions.length}</div>
+        <div>${q.sentence}</div>
+      </div>
+      <div class="mirrors-row">
+        ${q.options.map((opt) => `<button class="oval-mirror" data-val="${opt}">${opt}</button>`).join("")}
+      </div>
+    `;
+    container.querySelectorAll(".oval-mirror").forEach((btn) => {
+      btn.onclick = () => {
+        if (btn.dataset.val === q.correct) {
+          playSuccess();
+          idx++;
+          if (idx < questions.length) {
+            document.getElementById("station-feedback").classList.add("hidden");
+            draw();
+          } else {
+            completeStation(1);
+          }
+        } else {
+          recordMistake(`zvolil „${btn.dataset.val}“ místo „${q.correct}“`);
+          playError();
+          showFeedback(
+            "Tohle zrcadlo klame! Zkus druhé zrcadlo (nebo klikni na vodníka vpravo dole).",
+            false,
+          );
+        }
+      };
+    });
+  }
+  draw();
+}
+
+/* === MINIHRA 2: 1 SADA 5 TRUHLIČEK + 2 CHYTÁKY DO KOŠE === */
+function renderChests(container) {
+  const chests = [
+    { id: "MLYN", title: "1. MLÝN", items: [] },
+    { id: "SLYSET", title: "2. SLYŠET", items: [] },
+    { id: "BLYSKAT", title: "3. BLÝSKAT SE", items: [] },
+    { id: "LYZE", title: "4. LYŽE", items: [] },
+    { id: "PYL", title: "5. PYL", items: [] },
+  ];
+
+  const words = [
+    {
+      text: "mlynář",
+      target: "MLYN",
+      hint: "„mlynář“ pracuje ve mlýně → patří do truhličky MLÝN.",
+    },
+    {
+      text: "sluch",
+      target: "SLYSET",
+      hint: "„sluch“ je smysl, kterým slyšíme → patří do truhličky SLYŠET.",
+    },
+    {
+      text: "blesk",
+      target: "BLYSKAT",
+      hint: "„blesk“ je příbuzné ke slovu BLÝSKAT SE.",
+    },
+    {
+      text: "lyžař",
+      target: "LYZE",
+      hint: "„lyžař“ jezdí na lyžích → patří do truhličky LYŽE.",
+    },
+    {
+      text: "opylovat",
+      target: "PYL",
+      hint: "Včela „opyluje“ květy pylem → patří do truhličky PYL.",
+    },
+    {
+      text: "mlít (obilí)",
+      target: "TRAP",
+      hint: "Chyták! Činnost „mlít“ obilí se píše s Í a nepatří do truhličky MLÝN → hoď ji do koše!",
+    },
+    {
+      text: "lípa",
+      target: "TRAP",
+      hint: "Chyták! Strom „lípa“ (měkké Í) nepatří k žádné z 5 truhliček → hoď ho do koše!",
+    },
+  ].sort(() => Math.random() - 0.5);
+
+  let trapItems = [];
+  let selectedWordIdx = null;
+
+  function updateHint() {
+    const nextWord = words.find((w) => !w.done);
+    if (nextWord) {
+      state.currentHint = `Kartička „${nextWord.text}“: ${nextWord.hint}`;
+    }
+  }
+
+  function handlePlace(wordIdx, targetId) {
+    const word = words[wordIdx];
+    if (!word || word.done) return;
+
+    if (word.target === targetId) {
+      word.done = true;
+      selectedWordIdx = null;
+      if (targetId === "TRAP") {
+        trapItems.push(word.text);
+      } else {
+        const chest = chests.find((c) => c.id === targetId);
+        if (chest) chest.items.push(word.text);
+      }
+      document.getElementById("station-feedback").classList.add("hidden");
+      playSuccess();
+
+      if (words.every((w) => w.done)) {
+        container.innerHTML = `
+          <div class="mirror-sentence-box" style="margin-bottom: 0;">
+            <div class="step-counter">Hotovo!</div>
+            <div>Výborně! Roztřídil jsi všechny kartičky do správných truhliček!</div>
+          </div>
+        `;
+        completeStation(2);
+      } else {
+        draw();
+      }
+    } else {
+      recordMistake(`slovo „${word.text}“ dal do „${targetId}“`);
+      playError();
+      if (word.target === "TRAP") {
+        showFeedback(
+          `Pozor! Slovo „${word.text}“ je chyták a nepatří do žádné truhličky. Hoď ho do koše na chytáky!`,
+          false,
+        );
+      } else {
+        showFeedback(
+          `Slovo „${word.text}“ do této truhličky nepatří! Zkus jinou truhličku.`,
+          false,
+        );
+      }
+    }
+  }
+
+  function draw() {
+    updateHint();
+    const remaining = words.filter((w) => !w.done).length;
+
+    container.innerHTML = `
+      <div style="text-align: center; margin-bottom: 8px;">
+        <span class="step-counter">Zbývá roztřídit kartiček: ${remaining}</span>
+      </div>
+
+      <div class="drag-words-pool" id="words-pool">
+        ${words
+          .map((w, i) =>
+            w.done
+              ? ""
+              : `
+          <div class="drag-card ${selectedWordIdx === i ? "selected-card" : ""}" draggable="true" data-i="${i}">
+            🪵 ${w.text}
+          </div>
+        `,
+          )
+          .join("")}
+      </div>
+
+      <div class="five-chests-row">
+        ${chests
+          .map(
+            (c) => `
+          <div class="chest-dropzone chest-mini" data-target="${c.id}">
+            <img src="truhla_y.jpg" alt="${c.title}" class="chest-img-mini" />
+            <h4>${c.title}</h4>
+            <div class="chest-items">
+              ${c.items.map((t) => `<span class="sorted-badge">${t}</span>`).join("")}
+            </div>
+          </div>
+        `,
+          )
+          .join("")}
+      </div>
+
+      <div class="chest-dropzone trap-zone" data-target="TRAP">
+        <div class="trap-header">🗑️ <strong>Koš na chytáky</strong> – sem odlož slova, která nepatří ani do jedné truhličky</div>
+        <div class="chest-items">
+          ${trapItems.map((t) => `<span class="trap-badge">${t}</span>`).join("")}
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll(".drag-card").forEach((card) => {
+      const idx = Number(card.dataset.i);
+      card.addEventListener("click", () => {
+        selectedWordIdx = selectedWordIdx === idx ? null : idx;
+        draw();
+      });
+      card.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", String(idx));
+        card.classList.add("dragging");
+      });
+      card.addEventListener("dragend", () => card.classList.remove("dragging"));
+      let activeTouch = false;
+      card.addEventListener(
+        "touchstart",
+        () => {
+          activeTouch = true;
+          card.classList.add("dragging");
+        },
+        { passive: true },
+      );
+      card.addEventListener("touchend", (e) => {
+        if (!activeTouch) return;
+        activeTouch = false;
+        card.classList.remove("dragging");
+        const touch = e.changedTouches[0];
+        const targetEl = document.elementFromPoint(
+          touch.clientX,
+          touch.clientY,
+        );
+        const zone = targetEl ? targetEl.closest(".chest-dropzone") : null;
+        if (zone) handlePlace(idx, zone.dataset.target);
+      });
+    });
+
+    container.querySelectorAll(".chest-dropzone").forEach((zone) => {
+      zone.addEventListener("click", () => {
+        if (selectedWordIdx !== null) {
+          handlePlace(selectedWordIdx, zone.dataset.target);
+        }
+      });
+      zone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        zone.classList.add("drag-over");
+      });
+      zone.addEventListener("dragleave", () =>
+        zone.classList.remove("drag-over"),
+      );
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zone.classList.remove("drag-over");
+        const idx = Number(e.dataTransfer.getData("text/plain"));
+        handlePlace(idx, zone.dataset.target);
+      });
+    });
+  }
+
+  draw();
+}
+
+/* === MINIHRA 3: BLUDIŠTĚ MEZI PYTLI (6 KROKŮ PRO 3. TŘÍDU) === */
+function renderMaze(container) {
+  const pathCoords = [
+    [0, 0],
+    [1, 0],
+    [2, 0],
+    [2, 1],
+    [2, 2],
+    [3, 2],
+    [3, 3],
+  ];
+
+  const steps = [
+    {
+      prompt: "1. Vyber pravopisně správnou větu:",
+      good: {
+        label: "Ve staré mlýnici hlasitě klape dřevěné kolo.",
+        hint: "„mlýnici“ je příbuzné ke slovu MLÝN → píšeme tvrdé Ý.",
+      },
+      bad: {
+        label: "Mlynář vynesl z mlína těžký pytel mouky.",
+        hint: "Chyba! Slovo „mlýna“ (od MLÝN) se píše s tvrdým Ý.",
+      },
+    },
+    {
+      prompt: "2. Která věta je napsaná bez chyby?",
+      good: {
+        label: "Na návsi rozkvetla vysoká košatá lípa.",
+        hint: "„lípa“ není vyjmenované slovo → píšeme měkké Í.",
+      },
+      bad: {
+        label: "Pod starou lýpou stojí dřevěná lavička.",
+        hint: "Chyba! Strom „lípa“ není vyjmenované slovo po L, správně je měkké Í.",
+      },
+    },
+    {
+      prompt: "3. Kudy vede správná cesta dál?",
+      good: {
+        label: "V noci nás probudila prudká blýskavice.",
+        hint: "„blýskavice“ souvisí se slovem BLÝSKAT SE → tvrdé Ý.",
+      },
+      bad: {
+        label: "Na obloze se nebezpečně zablísklo.",
+        hint: "Chyba! „zablýsklo“ je od vyjmenovaného slova BLÝSKAT SE, píšeme tvrdé Ý.",
+      },
+    },
+    {
+      prompt: "4. Který nápis na rozcestníku je správně?",
+      good: {
+        label: "Včely sbírají z jarních květů žlutý pyl.",
+        hint: "Květový „pyl“ je vyjmenované slovo po L → tvrdé Y.",
+      },
+      bad: {
+        label: "Žíznivý jelen pyl čistou vodu ze studánky.",
+        hint: "Chyba! Jelen vodu „pil“ (od slova pít) – píšeme měkké I.",
+      },
+    },
+    {
+      prompt: "5. Předposlední krok! Která věta je bez chyby?",
+      good: {
+        label: "Nikdy zbytečně neplýtvej pitnou vodou.",
+        hint: "„neplýtvej“ je od vyjmenovaného slova PLÝTVAT → tvrdé Ý.",
+      },
+      bad: {
+        label: "Musíme pečlivě vyplít celý záhonek mrkve.",
+        hint: "Chyba! Činnost „vyplít“ (vytrhat plevel) není vyjmenované slovo, píšeme měkké Í.",
+      },
+    },
+    {
+      prompt: "6. Poslední krok k pokladu! Otevři správnou větu:",
+      good: {
+        label: "Z dálky jsme slyšeli tichý dětský vzlykot.",
+        hint: "„slyšeli“ (SLYŠET) i „vzlykot“ (VZLYKAT) mají tvrdé Y.",
+      },
+      bad: {
+        label: "U potoka se najednou rozvzlýkalo malé kotě.",
+        hint: "Chyba! „rozvzlykalo“ (od VZLYKAT) se píše s tvrdým Y.",
+      },
+    },
+  ];
+
+  let stepIdx = 0;
+  let hasWeb = false;
+  let swapOrder = false;
+
+  function renderSvgMaze(currentStep, showWeb) {
+    const cols = 4;
+    const rows = 4;
+    const cell = 68;
+    const pad = 16;
+    const w = cols * cell + pad * 2;
+    const h = rows * cell + pad * 2;
+
+    const isPath = (c, r) =>
+      pathCoords.some(([pc, pr]) => pc === c && pr === r);
+    const isVisited = (c, r) =>
+      pathCoords
+        .slice(0, currentStep + 1)
+        .some(([pc, pr]) => pc === c && pr === r);
+
+    let cellsSvg = "";
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = pad + c * cell;
+        const y = pad + r * cell;
+        if (!isPath(c, r)) {
+          cellsSvg += `
+            <rect x="${x + 2}" y="${y + 2}" width="${cell - 4}" height="${cell - 4}" rx="12"
+                  fill="url(#woodWall)" stroke="#4a2c16" stroke-width="2.5" />
+          `;
+        } else {
+          const visited = isVisited(c, r);
+          cellsSvg += `
+            <rect x="${x + 2}" y="${y + 2}" width="${cell - 4}" height="${cell - 4}" rx="12"
+                  fill="${visited ? "rgba(254, 243, 199, 0.96)" : "rgba(255, 251, 235, 0.75)"}"
+                  stroke="${visited ? "#f59e0b" : "rgba(180, 130, 70, 0.45)"}" stroke-width="${visited ? "2.5" : "1.5"}" />
+          `;
+        }
+      }
+    }
+
+    const goalCoord = pathCoords[pathCoords.length - 1];
+    const goalX = pad + goalCoord[0] * cell + cell / 2;
+    const goalY = pad + goalCoord[1] * cell + cell / 2;
+
+    const curCoord = pathCoords[currentStep];
+    const playerX = pad + curCoord[0] * cell + cell / 2;
+    const playerY = pad + curCoord[1] * cell + cell / 2;
+
+    return `
+      <svg viewBox="0 0 ${w} ${h}" class="maze-svg-board" aria-label="Bludiště ve mlýně">
+        <defs>
+          <linearGradient id="woodWall" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7c4a27" />
+            <stop offset="100%" stop-color="#4e2b14" />
+          </linearGradient>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.35"/>
+          </filter>
+        </defs>
+
+        <rect x="3" y="3" width="${w - 6}" height="${h - 6}" rx="20"
+              fill="rgba(34, 22, 12, 0.8)" stroke="#d97706" stroke-width="4" />
+
+        ${cellsSvg}
+
+        <text x="${pad + cell / 2}" y="${pad + 14}" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">START</text>
+
+        <g transform="translate(${goalX}, ${goalY})">
+          <circle r="22" fill="#fef08a" opacity="0.9" />
+          <text y="8" text-anchor="middle" font-size="26">🏆</text>
+        </g>
+
+        <g transform="translate(${playerX}, ${playerY})" filter="url(#softShadow)">
+          <circle r="23" fill="${showWeb ? "#fee2e2" : "#fffbeb"}" stroke="${showWeb ? "#dc2626" : "#d97706"}" stroke-width="3" />
+          <text y="8" text-anchor="middle" font-size="25">${showWeb ? "🕸️" : "🌾"}</text>
+        </g>
+      </svg>
+    `;
+  }
+
+  function choose(isGood) {
+    const s = steps[stepIdx];
+    if (isGood) {
+      hasWeb = false;
+      document.getElementById("station-feedback").classList.add("hidden");
+      playSuccess();
+      stepIdx++;
+      swapOrder = Math.random() > 0.5;
+
+      if (stepIdx >= steps.length) {
+        container.innerHTML = `
+          <div class="maze-layout">
+            ${renderSvgMaze(steps.length, false)}
+            <div class="maze-controls-card">
+              <div class="step-counter">Cíl dosažen! 6 / 6 kroků</div>
+              <p class="maze-prompt">🌾 Pytel mouky úspěšně prošel celým bludištěm až k pokladu!</p>
+            </div>
+          </div>
+        `;
+        completeStation(3);
+      } else {
+        draw();
+      }
+    } else {
+      recordMistake(`chybná věta: „${s.bad.label}“`);
+      playError();
+      hasWeb = true;
+      if (stepIdx > 0) stepIdx--;
+      swapOrder = Math.random() > 0.5;
+      draw();
+      showFeedback(`${s.bad.hint} Vracíš se o políčko zpět!`, false);
+    }
+  }
+
+  function draw() {
+    const s = steps[stepIdx];
+    state.currentHint = s.good.hint;
+
+    const btnGood = `<button class="maze-sign-btn" onclick="window._mazePick(true)">🪧 ${s.good.label}</button>`;
+    const btnBad = `<button class="maze-sign-btn" onclick="window._mazePick(false)">🪧 ${s.bad.label}</button>`;
+
+    container.innerHTML = `
+      <div class="maze-layout">
+        ${renderSvgMaze(stepIdx, hasWeb)}
+
+        <div class="maze-controls-card">
+          <div class="step-counter">Krok ${stepIdx + 1} z ${steps.length}</div>
+          <p class="maze-prompt">${s.prompt}</p>
+          <div class="maze-signs-col">
+            ${swapOrder ? btnBad + btnGood : btnGood + btnBad}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  window._mazePick = choose;
+  draw();
+}
+
+/* === MINIHRA 4: 2 KRATŠÍ DOPISY PO 3 CHYBÁCH === */
+function renderBook(container) {
+  const letters = [
+    {
+      title: "1. zápis: Z účetní knihy starého mlýna",
+      hint: "V 1. dopise hledej 3 chyby ve vyjmenovaných slovech: mlýn, neplyne a lyže (pozor, slova lípa a mlít jsou správně!).",
+      tokens: [
+        { t: "Náš", err: false },
+        { t: "starý", err: false },
+        { t: "vodní", err: false },
+        { t: "mlín", err: true, fix: "mlýn" },
+        { t: "stojí", err: false },
+        { t: "u", err: false },
+        { t: "potoka,", err: false },
+        { t: "kde", err: false },
+        { t: "roste", err: false },
+        { t: "košatá", err: false },
+        { t: "lípa.", err: false },
+        { t: "Voda", err: false },
+        { t: "v", err: false },
+        { t: "náhonu", err: false },
+        { t: "klidně", err: false },
+        { t: "nepline,", err: true, fix: "neplyne," },
+        { t: "a", err: false },
+        { t: "tak", err: false },
+        { t: "mlynář", err: false },
+        { t: "nemůže", err: false },
+        { t: "mlít", err: false },
+        { t: "obilí.", err: false },
+        { t: "Na", err: false },
+        { t: "půdě", err: false },
+        { t: "oprášil", err: false },
+        { t: "staré", err: false },
+        { t: "dřevěné", err: false },
+        { t: "líže.", err: true, fix: "lyže." },
+      ],
+    },
+    {
+      title: "2. dopis: Vzkaz pro mlynářského učně",
+      hint: "Ve 2. dopise jsou 3 chyby: blýská, slyšet a květový pyl (slova blízkého a listí jsou napsaná správně!).",
+      tokens: [
+        { t: "Milý", err: false },
+        { t: "učni,", err: false },
+        { t: "nad", err: false },
+        { t: "lesem", err: false },
+        { t: "se", err: false },
+        { t: "už", err: false },
+        { t: "prudce", err: false },
+        { t: "blíská", err: true, fix: "blýská" },
+        { t: "a", err: false },
+        { t: "z", err: false },
+        { t: "blízkého", err: false },
+        { t: "kopce", err: false },
+        { t: "je", err: false },
+        { t: "slíšet", err: true, fix: "slyšet" },
+        { t: "hřmění.", err: false },
+        { t: "Ze", err: false },
+        { t: "dvora", err: false },
+        { t: "zameť", err: false },
+        { t: "spadané", err: false },
+        { t: "listí", err: false },
+        { t: "i", err: false },
+        { t: "žlutý", err: false },
+        { t: "květový", err: false },
+        { t: "pil.", err: true, fix: "pyl." },
+      ],
+    },
+  ];
+
+  let letterIdx = 0;
+  let selected = new Set();
+  let evaluated = false;
+
+  function toggleWord(idx) {
+    if (evaluated) return;
+    document.getElementById("station-feedback").classList.add("hidden");
+
+    if (selected.has(idx)) {
+      selected.delete(idx);
+    } else {
+      if (selected.size >= 3) {
+        showFeedback(
+          "Už máš označená 3 slova! Pokud chceš vybrat jiné, nejprve jedno z nich odklikni.",
+          false,
+        );
+        return;
+      }
+      selected.add(idx);
+    }
+    draw();
+  }
+
+  function submitLetter() {
+    if (evaluated) return;
+    if (selected.size < 3) {
+      showFeedback(
+        `Označil jsi zatím jen ${selected.size} ze 3 slov. Najdi všechna 3 chybná slova!`,
+        false,
+      );
+      return;
+    }
+
+    const cur = letters[letterIdx];
+    let correctCount = 0;
+    selected.forEach((idx) => {
+      if (cur.tokens[idx].err) correctCount++;
+    });
+
+    if (correctCount === 3) {
+      evaluated = true;
+      playSuccess();
+      draw();
+      if (letterIdx < letters.length - 1) {
+        showFeedback(
+          "Výborně! Našel a opravil jsi všechny 3 chyby v dopise!",
+          true,
+        );
+      } else {
+        completeStation(4);
+      }
+    } else {
+      const wrongPicks = [...selected]
+        .filter((i) => !cur.tokens[i].err)
+        .map((i) => cur.tokens[i].t);
+      const missed = cur.tokens
+        .filter((tok, i) => tok.err && !selected.has(i))
+        .map((tok) => tok.t);
+      recordMistake(
+        `dopis ${letterIdx + 1}: chybně označil (${wrongPicks.join(", ") || "nic"}), nenašel (${missed.join(", ")})`,
+      );
+      playError();
+      evaluated = true;
+      draw();
+      showFeedback(
+        `Správně jsi našel ${correctCount} ze 3 chyb (červeně jsou označené omyly). Zkus si dopis opravit znovu!`,
+        false,
+      );
+    }
+  }
+
+  function retryLetter() {
+    selected.clear();
+    evaluated = false;
+    document.getElementById("station-feedback").classList.add("hidden");
+    draw();
+  }
+
+  function nextLetter() {
+    letterIdx++;
+    selected.clear();
+    evaluated = false;
+    document.getElementById("station-feedback").classList.add("hidden");
+    draw();
+  }
+
+  function draw() {
+    const cur = letters[letterIdx];
+    state.currentHint = cur.hint;
+
+    const allCorrect =
+      evaluated &&
+      [...selected].every((idx) => cur.tokens[idx].err) &&
+      selected.size === 3;
+
+    const wordsHtml = cur.tokens
+      .map((tok, idx) => {
+        const isSel = selected.has(idx);
+        let cls = "book-word";
+        let displayText = tok.t;
+
+        if (!evaluated) {
+          if (isSel) cls += " book-word-selected";
+        } else {
+          if (isSel && tok.err) {
+            cls += " fixed";
+            displayText = tok.fix;
+          } else if (isSel && !tok.err) {
+            cls += " book-word-wrong";
+          }
+        }
+
+        return `<span class="${cls}" onclick="window._bookToggle(${idx})">${displayText}</span>`;
+      })
+      .join(" ");
+
+    let actionBtnHtml = "";
+    if (!evaluated) {
+      actionBtnHtml = `
+        <button class="btn-primary" onclick="window._bookSubmit()">
+          ✉️ Odeslat a zkontrolovat dopis (${selected.size}/3)
+        </button>
+      `;
+    } else if (allCorrect && letterIdx < letters.length - 1) {
+      actionBtnHtml = `
+        <button class="btn-primary" onclick="window._bookNext()">
+          Další dopis (${letterIdx + 2}/${letters.length}) ➡
+        </button>
+      `;
+    } else if (!allCorrect) {
+      actionBtnHtml = `
+        <button class="btn-primary" onclick="window._bookRetry()">
+          🔄 Opravit výběr v tomto dopise
+        </button>
+      `;
+    }
+
+    container.innerHTML = `
+      <div style="text-align: center; margin-bottom: 10px;">
+        <span class="step-counter">Dopis ${letterIdx + 1} z ${letters.length}: ${cur.title} • Označeno: ${selected.size} / 3 slov</span>
+      </div>
+
+      <div class="book-page">
+        ${wordsHtml}
+      </div>
+
+      <div style="text-align: center; margin-top: 14px;">
+        ${actionBtnHtml}
+      </div>
+    `;
+  }
+
+  window._bookToggle = toggleWord;
+  window._bookSubmit = submitLetter;
+  window._bookRetry = retryLetter;
+  window._bookNext = nextLetter;
+  draw();
+}
+
+/* === MINIHRA 5: MOUČNÁ VÁHA (3 HÁDANKY PRO 3. TŘÍDU) === */
+function renderScale(container) {
+  const riddles = [
+    {
+      question:
+        "1. hádanka: Jak se říká prudké bouřce, při které na obloze často šlehají blesky?",
+      rightLabel: "blýskavice",
+      options: [
+        {
+          text: "blýskavice",
+          ok: true,
+          explain:
+            "Správně! „blýskavice“ souvisí s vyjmenovaným slovem BLÝSKAT SE, proto píšeme tvrdé Ý.",
+        },
+        {
+          text: "blískavice",
+          ok: false,
+          hint: "Pozor! Slovo „blýskavice“ je příbuzné ke slovu BLÝSKAT SE → patří tam tvrdé Ý.",
+        },
+        {
+          text: "blízko",
+          ok: false,
+          hint: "„blízko“ znamená nedaleko, to není název bouřky.",
+        },
+      ],
+    },
+    {
+      question:
+        "2. hádanka: Jak nazýváme těžký kruhový kámen ve mlýně, kterým se mele obilí na mouku?",
+      rightLabel: "mlýnský kámen",
+      options: [
+        {
+          text: "mlýnský kámen",
+          ok: true,
+          explain:
+            "Přesně tak! „mlýnský“ je slovo příbuzné ke slovu MLÝN → píšeme tvrdé Ý.",
+        },
+        {
+          text: "mlínský kámen",
+          ok: false,
+          hint: "Slovo „mlýnský“ patří ke slovu MLÝN → píšeme tvrdé Ý.",
+        },
+        {
+          text: "lípa",
+          ok: false,
+          hint: "„lípa“ je strom, ne kámen ve mlýně.",
+        },
+      ],
+    },
+    {
+      question:
+        "3. hádanka: Jak jedním slovem nazveme tiché přerušované vzlykání při pláči?",
+      rightLabel: "vzlykot",
+      options: [
+        {
+          text: "vzlykot",
+          ok: true,
+          explain:
+            "Paráda! „vzlykot“ je příbuzné k vyjmenovanému slovu VZLYKAT → píšeme tvrdé Y.",
+        },
+        {
+          text: "vzlikot",
+          ok: false,
+          hint: "Slovo „vzlykot“ je od vyjmenovaného slova VZLYKAT → patří tam tvrdé Y.",
+        },
+        {
+          text: "sluch",
+          ok: false,
+          hint: "„sluch“ je smysl, kterým slyšíme, ne zvuk pláče.",
+        },
+      ],
+    },
+  ];
+
+  riddles.forEach((r) => r.options.sort(() => Math.random() - 0.5));
+
+  let idx = 0;
+  let balanced = false;
+  let tiltAngle = -12;
+  let pickedWord = "???";
+  let lastExplanation = "";
+
+  function renderSvgScale(angle, isBalanced, leftWord, rightWord) {
+    return `
+      <svg viewBox="0 0 560 250" class="modern-scale-svg" aria-label="Rovnoramenná moučná váha">
+        <defs>
+          <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde68a" />
+            <stop offset="45%" stop-color="#d97706" />
+            <stop offset="100%" stop-color="#78350f" />
+          </linearGradient>
+          <linearGradient id="woodBase" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#854d27" />
+            <stop offset="100%" stop-color="#451a03" />
+          </linearGradient>
+          <radialGradient id="flourSack" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="70%" stop-color="#fef3c7" />
+            <stop offset="100%" stop-color="#e7d3a8" />
+          </radialGradient>
+          <filter id="scaleShadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.35"/>
+          </filter>
+        </defs>
+
+        <rect x="165" y="214" width="230" height="22" rx="11" fill="url(#woodBase)" stroke="#fbbf24" stroke-width="2" filter="url(#scaleShadow)" />
+        <rect x="200" y="202" width="160" height="14" rx="7" fill="url(#brassGrad)" />
+
+        <rect x="271" y="54" width="18" height="150" rx="8" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.5" />
+        <circle cx="280" cy="46" r="14" fill="url(#brassGrad)" stroke="#fef3c7" stroke-width="2" />
+
+        <polygon points="280,22 273,34 287,34" fill="${isBalanced ? "#22c55e" : "#f59e0b"}" />
+
+        <g transform="translate(280, 68) rotate(${angle})" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);">
+          <rect x="-185" y="-6" width="370" height="12" rx="6" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.5" />
+          <circle cx="0" cy="0" r="11" fill="#fef3c7" stroke="#b45309" stroke-width="3" />
+
+          <g transform="translate(-165, 0) rotate(${-angle})" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);">
+            <line x1="0" y1="0" x2="-48" y2="78" stroke="#d97706" stroke-width="2.5" />
+            <line x1="0" y1="0" x2="48" y2="78" stroke="#d97706" stroke-width="2.5" />
+            <line x1="0" y1="0" x2="0" y2="78" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 3" />
+
+            <path d="M-36,76 C-44,44 -26,24 -12,24 L12,24 C26,24 44,44 36,76 Z" fill="url(#flourSack)" stroke="#b45309" stroke-width="2" filter="url(#scaleShadow)" />
+            <path d="M-14,24 L-20,13 L0,18 L20,13 L14,24 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+            <rect x="-15" y="22" width="30" height="5" rx="2.5" fill="#dc2626" />
+            <text y="53" text-anchor="middle" font-size="13" font-weight="900" fill="#78350f">${leftWord}</text>
+
+            <path d="M-56,78 Q0,96 56,78 Z" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.5" />
+          </g>
+
+          <g transform="translate(165, 0) rotate(${-angle})" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);">
+            <line x1="0" y1="0" x2="-48" y2="78" stroke="#d97706" stroke-width="2.5" />
+            <line x1="0" y1="0" x2="48" y2="78" stroke="#d97706" stroke-width="2.5" />
+            <line x1="0" y1="0" x2="0" y2="78" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 3" />
+
+            ${
+              rightWord !== "???"
+                ? `
+              <path d="M-42,76 C-50,44 -30,24 -14,24 L14,24 C30,24 50,44 42,76 Z" fill="url(#flourSack)" stroke="${isBalanced ? "#16a34a" : "#dc2626"}" stroke-width="2.5" filter="url(#scaleShadow)" />
+              <path d="M-14,24 L-20,13 L0,18 L20,13 L14,24 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+              <rect x="-15" y="22" width="30" height="5" rx="2.5" fill="${isBalanced ? "#16a34a" : "#dc2626"}" />
+              <text y="53" text-anchor="middle" font-size="12.5" font-weight="900" fill="${isBalanced ? "#14532d" : "#7f1d1d"}">${rightWord}</text>
+            `
+                : `
+              <text y="64" text-anchor="middle" font-size="14" font-weight="800" fill="rgba(254,243,199,0.75)">Prázdná miska</text>
+            `
+            }
+
+            <path d="M-56,78 Q0,96 56,78 Z" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.5" />
+          </g>
+        </g>
+      </svg>
+    `;
+  }
+
+  function pickSack(optIdx) {
+    if (balanced) return;
+    const r = riddles[idx];
+    const opt = r.options[optIdx];
+    pickedWord = opt.text;
+
+    if (opt.ok) {
+      tiltAngle = 0;
+      balanced = true;
+      lastExplanation = opt.explain;
+      document.getElementById("station-feedback").classList.add("hidden");
+      playSuccess();
+      draw();
+
+      if (idx === riddles.length - 1) {
+        completeStation(5);
+      }
+    } else {
+      tiltAngle = 11;
+      recordMistake(`hádanka ${idx + 1}: zvolil „${opt.text}“`);
+      playError();
+      draw();
+      showFeedback(opt.hint, false);
+    }
+  }
+
+  function nextRiddle() {
+    idx++;
+    balanced = false;
+    tiltAngle = -12;
+    pickedWord = "???";
+    lastExplanation = "";
+    document.getElementById("station-feedback").classList.add("hidden");
+    draw();
+  }
+
+  function draw() {
+    const r = riddles[idx];
+    state.currentHint = `Nápověda k ${idx + 1}. hádance: ${r.options.find((o) => o.ok).explain}`;
+
+    container.innerHTML = `
+      <div class="scale-arena">
+        <div class="scale-riddle-card">
+          <div class="step-counter">Hádanka ${idx + 1} z ${riddles.length} ${balanced ? "• ⚖️ VYVÁŽENO!" : ""}</div>
+          <p class="scale-riddle-text">${r.question}</p>
+        </div>
+
+        ${renderSvgScale(tiltAngle, balanced, `Hádanka ${idx + 1}`, pickedWord)}
+
+        ${
+          balanced
+            ? `
+          <div class="scale-answer-panel">
+            <div class="scale-answer-msg">✅ ${lastExplanation}</div>
+            ${
+              idx < riddles.length - 1
+                ? `
+              <button class="btn-primary" onclick="window._scaleNext()">
+                Další hádanka (${idx + 2}/${riddles.length}) ➡
+              </button>
+            `
+                : ""
+            }
+          </div>
+        `
+            : `
+          <div class="scale-sacks-row">
+            ${r.options
+              .map(
+                (o, i) => `
+              <button class="flour-sack-btn" onclick="window._scalePick(${i})">
+                <span class="sack-icon">🌾</span>
+                <span class="sack-label">${o.text}</span>
+              </button>
+            `,
+              )
+              .join("")}
+          </div>
+        `
+        }
+      </div>
+    `;
+  }
+
+  window._scalePick = pickSack;
+  window._scaleNext = nextRiddle;
+  draw();
+}
+
+/* === FINÁLNÍ TRUHLA SE ZÁMKEM (KONTROLA 5/5 STANOVIŠŤ) === */
+function openChestModal() {
+  const errEl = document.getElementById("chest-error");
+  const inputEl = document.getElementById("final-code-input");
+  const modalEl = document.getElementById("modal-chest");
+
+  if (errEl) errEl.classList.add("hidden");
+  if (inputEl) {
+    inputEl.value = "";
+    setTimeout(() => inputEl.focus(), 100);
+  }
+  if (modalEl) modalEl.classList.remove("hidden");
+}
+
+function closeChestModal() {
+  document.getElementById("modal-chest").classList.add("hidden");
+}
+
+function checkChestCode() {
+  const val = document.getElementById("final-code-input").value.trim();
+  if (val === "62851") {
+    closeChestModal();
+    showVictory();
+  } else {
+    recordMistake(`chybný kód truhly „${val}“`);
+    playError();
+    document.getElementById("chest-error").classList.remove("hidden");
+  }
+}
+
+document
+  .getElementById("final-code-input")
+  ?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") checkChestCode();
+  });
+
+/* === VÍTĚZSTVÍ + ODESLÁNÍ VÝSLEDKŮ DO TABULKY === */
+function showVictory() {
+  sendResultsToSheets();
+
+  const vodnikWidget = document.getElementById("vodnik-widget");
+  if (vodnikWidget) vodnikWidget.classList.add("hidden");
+  document.getElementById("screen-map").classList.add("hidden");
+  document.getElementById("top-bar").classList.add("hidden");
+  document.getElementById("screen-victory").classList.remove("hidden");
+  document.getElementById("diploma-name").textContent = state.playerName;
+  document.getElementById("diploma-stats").textContent =
+    state.mistakes === 0
+      ? "🌟 Perfektní výkon bez jediné chyby!"
+      : `Celkem opravených zádrhelů po cestě: ${state.mistakes}`;
+  playSuccess();
+}
+
+function toggleVodnikHint() {
+  const bubble = document.getElementById("vodnik-bubble");
+  const hintEl = document.getElementById("klapac-hint");
+  if (!bubble) return;
+
+  const isOpening = bubble.classList.contains("hidden");
+  if (isOpening) {
+    state.hintsUsed++;
+    const st = state.currentStation || 0;
+    state.hintsByStation[st] = (state.hintsByStation[st] || 0) + 1;
+
+    const stepEl = document.querySelector("#station-body .step-counter");
+    const stepText = stepEl
+      ? ` (${stepEl.textContent.split("•")[0].trim()})`
+      : "";
+    const placeName = st === 0 ? "Mapa" : `St.${st}${stepText}`;
+    state.hintDetails.push(placeName);
+  }
+
+  if (hintEl && state && state.currentHint) {
+    hintEl.textContent = state.currentHint;
+  }
+  bubble.classList.toggle("hidden");
+}
+
+/* === PROPOJENÍ S GOOGLE TABULKOU === */
+async function verifyAndStartGame() {
+  if (IS_DEMO) {
+    const nameInput = document.getElementById("player-name");
+    state.accessCode = "DEMO";
+    state.studentName = (nameInput && nameInput.value.trim()) || "Demo hráč";
+    state.startTime = Date.now();
+    startGame();
+    return;
+  }
+  const codeInput = document.getElementById("class-code");
+  const nameInput = document.getElementById("player-name");
+  const errBox = document.getElementById("login-error");
+  const code = codeInput.value.trim().toUpperCase();
+
+  if (!code) {
+    errBox.textContent = "Zadej prosím přístupový kód od paní učitelky.";
+    errBox.classList.remove("hidden");
+    return;
+  }
+
+  errBox.classList.add("hidden");
+  const btn = document.querySelector("#screen-intro .btn-primary");
+  const origText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "⏳ Ověřuji kód...";
+
+  try {
+    const res = await fetch(
+      `${SHEETS_API_URL}?action=check&code=${encodeURIComponent(code)}`,
+    );
+    const data = await res.json();
+
+    if (data.valid) {
+      state.accessCode = code;
+      if (!nameInput.value.trim() && data.name) {
+        nameInput.value = data.name;
+      }
+      state.studentName = nameInput.value.trim() || "Mladý mlynář";
+      state.startTime = Date.now();
+      startGame();
+    } else {
+      errBox.textContent = data.message || "Neplatný přístupový kód.";
+      errBox.classList.remove("hidden");
+    }
+  } catch (e) {
+    errBox.textContent =
+      "Nepodařilo se spojit s tabulkou. Zkontroluj připojení k internetu.";
+    errBox.classList.remove("hidden");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = origText;
+  }
+}
+
+function recordMistake(detail) {
+  state.mistakes++;
+  if (state.currentStation) {
+    state.mistakesByStation[state.currentStation] =
+      (state.mistakesByStation[state.currentStation] || 0) + 1;
+  }
+  if (detail) {
+    state.mistakeDetails.push(
+      `[${state.currentStation || "Truhla"}] ${detail}`,
+    );
+  }
+}
+
+async function sendResultsToSheets() {
+  if (!state.accessCode) return;
+
+  const elapsedSec = Math.floor(
+    (Date.now() - (state.startTime || Date.now())) / 1000,
+  );
+  const mins = Math.floor(elapsedSec / 60);
+  const secs = elapsedSec % 60;
+  const timeFormatted = `${mins} min ${secs} s`;
+
+  const hintsSummary =
+    state.hintsUsed === 0
+      ? "0× (bez nápovědy)"
+      : `${state.hintsUsed}× (${state.hintDetails.join(", ")})`;
+
+  const payload = {
+    code: state.accessCode,
+    name: `${state.studentName} [${GAME_LEVEL_LABEL}]`,
+    timeFormatted: timeFormatted,
+    totalMistakes: state.mistakes,
+    mistakesByStation: state.mistakesByStation,
+    mistakeDetails: state.mistakeDetails.join("; "),
+    hintsUsed: state.hintsUsed,
+    hintsSummary: hintsSummary,
+  };
+
+  try {
+    await fetch(SHEETS_API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch (e) {
+    console.error("Chyba při ukládání výsledků:", e);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (IS_DEMO) {
+    const floatingHubBtn = document.getElementById("hub-floating-btn");
+    if (floatingHubBtn) floatingHubBtn.href = "index.html?demo=1";
+  }
+});
