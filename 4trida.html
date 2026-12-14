@@ -51,10 +51,41 @@
       </div>
     </header>
 
-    <!-- PEVNÉ TLAČÍTKO NA ROZCESTNÍK VLEVO DOLE -->
-    <a href="index.html" class="back-to-hub" id="hub-floating-btn"
-      >⬅ Rozcestník</a
+    <!-- PEVNÉ TLAČÍTKO PRO NÁVRAT NA VÝBĚR HRY VLEVO DOLE -->
+    <a
+      href="index.html"
+      class="back-to-hub"
+      id="hub-floating-btn"
+      onclick="return confirmLeaveGame(event);"
+      >🏠 Výběr hry</a
     >
+
+    <!-- POTVRZOVACÍ OKNO PŘI ODCHODU ZE HRY -->
+    <div id="modal-leave-game" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <img src="ikona_vodnik.png" alt="Vodník Klapač" class="modal-vodnik" />
+        <h3>Opravdu chceš hru ukončit?</h3>
+        <p class="modal-text">
+          Když se teď vrátíš na výběr hry,
+          <strong>ztratíš všechny rozdělané úkoly a nasbírané číslice</strong>!
+        </p>
+        <div
+          style="
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+          "
+        >
+          <button class="btn-primary" onclick="closeLeaveModal()">
+            Zůstat ve hře 🌊
+          </button>
+          <button class="btn-wood" onclick="goToHubNow()">
+            Ano, ukončit hru
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- 1. ÚVODNÍ OBRAZOVKA -->
     <section id="screen-intro" class="screen intro-hero">

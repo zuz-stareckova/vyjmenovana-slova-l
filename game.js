@@ -1836,3 +1836,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (floatingHubBtn) floatingHubBtn.href = "index.html?demo=1";
   }
 });
+
+/* === POTVRZENÍ ODCHODU ZE HRY NA VÝBĚR HRY === */
+function confirmLeaveGame(event) {
+  const introScreen = document.getElementById("screen-intro");
+  // Pokud hra ještě nezačala (jsme na úvodní obrazovce), pustíme žáka hned bez dotazu
+  if (introScreen && !introScreen.classList.contains("hidden")) {
+    return true;
+  }
+
+  // Pokud je hra rozehraná, zastavíme okamžitý odchod a otevřeme potvrzovací okno
+  if (event) event.preventDefault();
+  const modal = document.getElementById("modal-leave-game");
+  if (modal) modal.classList.remove("hidden");
+  return false;
+}
+
+function closeLeaveModal() {
+  const modal = document.getElementById("modal-leave-game");
+  if (modal) modal.classList.add("hidden");
+}
+
+function goToHubNow() {
+  const btn = document.getElementById("hub-floating-btn");
+  window.location.href = btn ? btn.href : "index.html";
+}
