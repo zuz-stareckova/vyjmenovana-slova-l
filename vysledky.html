@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Přehled výsledků – Tajemství starého vodního mlýna (po L)</title>
-    <link rel="stylesheet" href="style.css" />
     <style>
       body {
         background: #f8fafc;
@@ -17,7 +16,7 @@
         padding: 20px;
       }
       .teacher-wrap {
-        max-width: 1200px;
+        max-width: 1150px;
         margin: 0 auto;
         background: #ffffff;
         border-radius: 16px;
@@ -44,10 +43,18 @@
         flex-wrap: wrap;
         gap: 10px;
         align-items: center;
+        margin-bottom: 16px;
       }
-      .teacher-controls select,
       .teacher-controls input {
-        padding: 8px 12px;
+        padding: 10px 14px;
+        border: 2px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 1rem;
+        text-transform: uppercase;
+        width: 220px;
+      }
+      .teacher-controls select {
+        padding: 10px 12px;
         border: 1px solid #cbd5e1;
         border-radius: 8px;
         font-size: 0.95rem;
@@ -56,9 +63,10 @@
         background: #0284c7;
         color: #fff;
         border: none;
-        padding: 9px 16px;
+        padding: 10px 18px;
         border-radius: 8px;
         font-weight: 600;
+        font-size: 0.95rem;
         cursor: pointer;
       }
       .btn-refresh:hover {
@@ -86,7 +94,7 @@
         padding: 10px 12px;
         border-bottom: 1px solid #e2e8f0;
         text-align: left;
-        vertical-align: top;
+        vertical-align: middle;
       }
       th {
         background: #f1f5f9;
@@ -113,6 +121,14 @@
         font-weight: 700;
         font-size: 0.85rem;
       }
+      .badge-err {
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
       .badge-hint {
         background: #e0f2fe;
         color: #075985;
@@ -122,11 +138,48 @@
         font-size: 0.85rem;
         display: inline-block;
       }
+      .detail-btn {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        background-color: #eef2f7;
+        color: #0284c7;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .detail-btn:hover {
+        background-color: #dce6f2;
+      }
+      .details-row {
+        display: none;
+        background-color: #f8fafc;
+      }
+      .details-box {
+        padding: 14px;
+        border-left: 4px solid #0284c7;
+        margin: 4px 0;
+      }
+      .room-group {
+        margin-bottom: 8px;
+      }
+      .room-title {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 4px;
+      }
+      .mistake-list {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
       .status-msg {
-        text-align: center;
-        padding: 30px;
+        padding: 16px 0;
         color: #64748b;
-        font-size: 1rem;
+        font-size: 0.95rem;
+        font-weight: 500;
       }
     </style>
   </head>
@@ -139,28 +192,29 @@
             Tajemství starého vodního mlýna (3. třída, 4. třída i Trenažér)
           </div>
         </div>
-        <div class="teacher-controls">
-          <input
-            type="text"
-            id="search-input"
-            placeholder="Hledat jméno nebo kód..."
-            oninput="renderTable()"
-          />
-          <select id="level-filter" onchange="renderTable()">
-            <option value="ALL">Všechny verze hry</option>
-            <option value="3. třída">3. třída (základní)</option>
-            <option value="4. třída">4. třída (rozšířená)</option>
-            <option value="trenažér">Domácí trenažér</option>
-          </select>
-          <button class="btn-refresh" onclick="loadResults()">
-            🔄 Obnovit
-          </button>
-          <a href="index.html" class="btn-back">⬅ Zpět na rozcestník</a>
-        </div>
+        <a href="index.html" class="btn-back">⬅ Zpět na rozcestník</a>
+      </div>
+
+      <div class="teacher-controls">
+        <input
+          type="text"
+          id="code-input"
+          placeholder="Zadejte kód třídy..."
+          onkeydown="if (event.key === 'Enter') loadResults();"
+        />
+        <select id="level-filter" onchange="renderTable()">
+          <option value="ALL">Všechny verze hry</option>
+          <option value="3. třída">3. třída (základní)</option>
+          <option value="4. třída">4. třída (rozšířená)</option>
+          <option value="trenažér">Domácí trenažér</option>
+        </select>
+        <button class="btn-refresh" onclick="loadResults()">
+          Zobrazit výsledky
+        </button>
       </div>
 
       <div id="status-box" class="status-msg">
-        ⏳ Načítám výsledky z Google Tabulky...
+        Zadejte přístupový kód své třídy pro zobrazení výsledků.
       </div>
 
       <div class="table-scroll" id="table-container" style="display: none">
@@ -178,7 +232,7 @@
               <th>St. 4</th>
               <th>St. 5</th>
               <th>Nápověda</th>
-              <th>Konkrétní chyby</th>
+              <th>Rozbor</th>
             </tr>
           </thead>
           <tbody id="results-body"></tbody>
@@ -192,10 +246,16 @@
 
       let allResults = [];
 
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = String(text ?? "");
+        return div.innerHTML;
+      }
+
       function formatDate(raw) {
         if (!raw) return "";
         const d = new Date(raw);
-        if (isNaN(d.getTime())) return String(raw);
+        if (isNaN(d.getTime())) return escapeHtml(String(raw));
         return d.toLocaleString("cs-CZ", {
           day: "2-digit",
           month: "2-digit",
@@ -206,8 +266,20 @@
       }
 
       async function loadResults() {
+        const codeInput = document
+          .getElementById("code-input")
+          .value.trim()
+          .toUpperCase();
         const statusBox = document.getElementById("status-box");
         const tableContainer = document.getElementById("table-container");
+
+        if (!codeInput) {
+          statusBox.style.display = "block";
+          statusBox.textContent = "Zadejte prosím přístupový kód třídy.";
+          tableContainer.style.display = "none";
+          return;
+        }
+
         statusBox.style.display = "block";
         statusBox.textContent = "⏳ Načítám výsledky z Google Tabulky...";
         tableContainer.style.display = "none";
@@ -215,11 +287,11 @@
         try {
           const res = await fetch(`${SHEETS_API_URL}?action=results`);
           const data = await res.json();
-          allResults = (data.results || []).reverse(); // nejnovější nahoře
+          allResults = (data.results || []).reverse();
           renderTable();
         } catch (e) {
           statusBox.textContent =
-            "❌ Nepodařilo se načíst výsledky. Zkontroluj připojení nebo nasazení Apps Scriptu.";
+            "❌ Nepodařilo se načíst výsledky. Zkontrolujte připojení nebo nasazení Apps Scriptu.";
         }
       }
 
@@ -227,58 +299,124 @@
         const statusBox = document.getElementById("status-box");
         const tableContainer = document.getElementById("table-container");
         const tbody = document.getElementById("results-body");
-        const query = document
-          .getElementById("search-input")
+        const codeQuery = document
+          .getElementById("code-input")
           .value.trim()
-          .toLowerCase();
+          .toUpperCase();
         const level = document.getElementById("level-filter").value;
 
-        const filtered = allResults.filter((r) => {
-          const nameStr = String(r.name || "").toLowerCase();
-          const codeStr = String(r.code || "").toLowerCase();
-          const matchText =
-            !query || nameStr.includes(query) || codeStr.includes(query);
-          const matchLevel =
-            level === "ALL" || nameStr.includes(level.toLowerCase());
-          return matchText && matchLevel;
-        });
-
-        if (filtered.length === 0) {
-          statusBox.style.display = "block";
-          statusBox.textContent =
-            "Zatím zde nejsou žádné výsledky odpovídající filtru.";
+        if (!codeQuery) {
           tableContainer.style.display = "none";
           return;
         }
 
-        statusBox.style.display = "none";
+        const filtered = allResults.filter((r) => {
+          const rowCode = String(r.code || "")
+            .trim()
+            .toUpperCase();
+          const nameStr = String(r.name || "").toLowerCase();
+          const matchCode = rowCode === codeQuery;
+          const matchLevel =
+            level === "ALL" || nameStr.includes(level.toLowerCase());
+          return matchCode && matchLevel;
+        });
+
+        if (filtered.length === 0) {
+          statusBox.style.display = "block";
+          statusBox.textContent = `Pro kód „${codeQuery}“ zatím nebyly nalezeny žádné záznamy.`;
+          tableContainer.style.display = "none";
+          return;
+        }
+
+        statusBox.style.display = "block";
+        statusBox.textContent = `Nalezeno záznamů: ${filtered.length}`;
         tableContainer.style.display = "block";
 
         tbody.innerHTML = filtered
-          .map((r) => {
+          .map((r, index) => {
             const mistakes = Number(r.totalMistakes || 0);
-            const badgeCls = mistakes === 0 ? "badge-ok" : "badge-warn";
+            const badgeCls =
+              mistakes === 0
+                ? "badge-ok"
+                : mistakes <= 10
+                  ? "badge-warn"
+                  : "badge-err";
             return `
               <tr>
                 <td style="white-space: nowrap">${formatDate(r.timestamp)}</td>
-                <td><strong>${r.code || ""}</strong></td>
-                <td>${r.name || ""}</td>
-                <td style="white-space: nowrap">${r.time || ""}</td>
+                <td><strong>${escapeHtml(r.code)}</strong></td>
+                <td><strong>${escapeHtml(r.name)}</strong></td>
+                <td style="white-space: nowrap">${escapeHtml(r.time)}</td>
                 <td><span class="${badgeCls}">${mistakes}</span></td>
                 <td>${r.m1 ?? 0}</td>
                 <td>${r.m2 ?? 0}</td>
                 <td>${r.m3 ?? 0}</td>
                 <td>${r.m4 ?? 0}</td>
                 <td>${r.m5 ?? 0}</td>
-                <td><span class="badge-hint">${r.hints || "0×"}</span></td>
-                <td style="max-width: 260px; font-size: 0.85rem; color: #475569">${r.details || "—"}</td>
+                <td><span class="badge-hint">${escapeHtml(r.hints || "0×")}</span></td>
+                <td><button class="detail-btn" onclick="toggleDetail(${index})">Detail chyb</button></td>
+              </tr>
+              <tr id="detail-${index}" class="details-row">
+                <td colspan="12">
+                  <div class="details-box">
+                    ${formatMistakesByStation(r.details)}
+                  </div>
+                </td>
               </tr>
             `;
           })
           .join("");
       }
 
-      document.addEventListener("DOMContentLoaded", loadResults);
+      function toggleDetail(index) {
+        const row = document.getElementById(`detail-${index}`);
+        row.style.display =
+          row.style.display === "table-row" ? "none" : "table-row";
+      }
+
+      function formatMistakesByStation(detailsStr) {
+        if (!detailsStr || !String(detailsStr).trim()) {
+          return "<span class='badge-ok'>Bez jediné chyby!</span>";
+        }
+
+        const items = String(detailsStr)
+          .split(";")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const groups = { 1: [], 2: [], 3: [], 4: [], 5: [], other: [] };
+
+        items.forEach((item) => {
+          const match = item.match(/^\[(\d)\]/);
+          if (match && groups[match[1]]) {
+            groups[match[1]].push(item);
+          } else {
+            groups["other"].push(item);
+          }
+        });
+
+        const stationNames = {
+          1: "Stanoviště 1",
+          2: "Stanoviště 2",
+          3: "Stanoviště 3",
+          4: "Stanoviště 4",
+          5: "Stanoviště 5",
+          other: "Ostatní chyby",
+        };
+
+        let html = "";
+        ["1", "2", "3", "4", "5", "other"].forEach((key) => {
+          if (groups[key].length > 0) {
+            html += `<div class="room-group">
+              <div class="room-title">${stationNames[key]} (${groups[key].length}×)</div>
+              <ul class="mistake-list">
+                ${groups[key].map((m) => `<li>${escapeHtml(m)}</li>`).join("")}
+              </ul>
+            </div>`;
+          }
+        });
+
+        return html;
+      }
     </script>
   </body>
 </html>
