@@ -69,26 +69,6 @@ function toggleSound() {
 }
 
 /* === NAVIGACE === */
-function startGame() {
-  const input = document.getElementById("player-name").value.trim();
-  const codeEl = document.getElementById("class-code");
-  const code = codeEl ? codeEl.value.trim().toUpperCase() : "";
-
-  if (input) state.playerName = input;
-  if (code) state.classCode = code;
-
-  const badge = document.getElementById("player-badge");
-  if (badge) {
-    badge.textContent = state.classCode
-      ? `${state.playerName} (${state.classCode})`
-      : state.playerName;
-  }
-
-  document.getElementById("screen-intro").classList.add("hidden");
-  document.getElementById("top-bar").classList.remove("hidden");
-  showMap();
-  playSuccess();
-}
 
 function updateTopStars() {
   const el = document.getElementById("stars-count");
@@ -1388,57 +1368,6 @@ function toggleVodnikHint() {
 }
 
 /* === PROPOJENÍ S GOOGLE TABULKOU === */
-async function verifyAndStartGame() {
-  if (IS_DEMO) {
-    const nameInput = document.getElementById("player-name");
-    state.accessCode = "DEMO";
-    state.studentName = (nameInput && nameInput.value.trim()) || "Demo hráč";
-    state.startTime = Date.now();
-    startGame();
-    return;
-  }
-  const codeInput = document.getElementById("class-code");
-  const nameInput = document.getElementById("player-name");
-  const errBox = document.getElementById("login-error");
-  const code = codeInput.value.trim().toUpperCase();
-
-  if (!code) {
-    errBox.textContent = "Zadej prosím přístupový kód.";
-    errBox.classList.remove("hidden");
-    return;
-  }
-
-  errBox.classList.add("hidden");
-  const btn = document.querySelector("#screen-intro .btn-primary");
-  const origText = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = "⏳ Ověřuji kód...";
-
-  try {
-    const res = await fetch(
-      `${SHEETS_API_URL}?action=check&code=${encodeURIComponent(code)}`,
-    );
-    const data = await res.json();
-
-    if (data.valid) {
-      state.accessCode = code;
-      if (!nameInput.value.trim() && data.name) nameInput.value = data.name;
-      state.studentName = nameInput.value.trim() || "Mladý mlynář";
-      state.startTime = Date.now();
-      startGame();
-    } else {
-      errBox.textContent = data.message || "Neplatný přístupový kód.";
-      errBox.classList.remove("hidden");
-    }
-  } catch (e) {
-    errBox.textContent =
-      "Nepodařilo se spojit s tabulkou. Zkontroluj připojení k internetu.";
-    errBox.classList.remove("hidden");
-  } finally {
-    btn.disabled = false;
-    btn.textContent = origText;
-  }
-}
 
 function recordMistake(detail) {
   state.mistakes++;
@@ -1494,15 +1423,60 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-/* === POTVRZENÍ ODCHODU ZE HRY NA VÝBĚR HRY === */
-function confirmLeaveGame(event) {
-  const introScreen = document.getElementById("screen-intro");
-  // Pokud hra ještě nezačala (jsme na úvodní obrazovce), pustíme žáka hned bez dotazu
-  if (introScreen && !introScreen.classList.contains("hidden")) {
-    return true;
+/* === AUTOMATICKÉ SPUŠTĚNÍ Z ROZCESTNÍKU (BEZ ZNOVUPŘIHLÁŠENÍ) === */
+document.addEventListener("DOMContentLoaded", () => {
+  if (IS_DEMO) {
+    const floatingHubBtn = document.getElementById("hub-floating-btn");
+    if (floatingHubBtn) floatingHubBtn.href = "index.html?demo=1";
+
+    state.accessCode = "DEMO";
+    state.classCode = "DEMO";
+    state.studentName = "Demo hráč";
+    state.playerName = "Demo hráč";
+    state.startTime = Date.now();
+    updatePlayerBadge();
+    showMap();
+    return;
   }
 
-  // Pokud je hra rozehraná, zastavíme okamžitý odchod a otevřeme potvrzovací okno
+  // Načtení jména a kódu uloženého z index.html
+  const saved = sessionStorage.getItem("mlyn_auth");
+  if (!saved) {
+    window.location.href = "index.html";
+    return;
+  }
+
+  try {
+    const parsed = JSON.parse(saved);
+    if (!parsed || !parsed.classCode) {
+      window.location.href = "index.html";
+      return;
+    }
+
+    state.accessCode = parsed.classCode;
+    state.classCode = parsed.classCode;
+    state.studentName = parsed.playerName || "Mlynářský učeň";
+    state.playerName = parsed.playerName || "Mlynářský učeň";
+    state.startTime = Date.now();
+
+    updatePlayerBadge();
+    showMap();
+  } catch (_) {
+    window.location.href = "index.html";
+  }
+});
+
+function updatePlayerBadge() {
+  const badge = document.getElementById("player-badge");
+  if (badge) {
+    badge.textContent = state.classCode
+      ? `${state.playerName} (${state.classCode})`
+      : state.playerName;
+  }
+}
+
+/* === POTVRZENÍ ODCHODU ZE HRY NA VÝBĚR HRY === */
+function confirmLeaveGame(event) {
   if (event) event.preventDefault();
   const modal = document.getElementById("modal-leave-game");
   if (modal) modal.classList.remove("hidden");
