@@ -233,10 +233,10 @@ function renderMirrors(container) {
       hint: "„blízká“ (nedaleko, od blízko) není vyjmenované slovo → měkké Í.",
     },
     {
-      sentence: "Včely na rozkvetlé louce sbírají sladký ___.",
-      options: ["pyl", "pil"],
-      correct: "pyl",
-      hint: "Květový „pyl“ má tvrdé Y, zatímco „pil“ je od slova pít vodu.",
+      sentence: "Během letní bouřky se nad hradem hlasitě ___.",
+      options: ["blýská", "blízká"],
+      correct: "blýská",
+      hint: "Od slova „blýskat se“ (blesk na obloze) píšeme tvrdé Y. „Blízká“ znamená nedaleká.",
     },
     {
       sentence: "Žíznivý poutník u studánky rychle ___ čistou vodu.",
