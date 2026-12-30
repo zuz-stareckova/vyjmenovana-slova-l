@@ -16,6 +16,7 @@ const FINAL_CODE = "62851";
 const state = {
   playerName: "Mlynářský učeň",
   classCode: "",
+  sessionId: "",
   mode: "standard",
   startTime: 0,
   completed: { 1: false, 2: false, 3: false, 4: false, 5: false },
@@ -74,6 +75,7 @@ function trackGamePlay(modeName) {
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({
       event: "start_game",
+      sessionId: state.sessionId,
       code: state.classCode || "Volná hra",
       name: state.playerName,
       modeLabel: modeLabel,
@@ -129,6 +131,7 @@ function recordMistake(detail) {
       `[${state.currentStation || "Truhla"}] ${detail}`,
     );
   }
+  sendResultsToGoogleSheet(false); // <-- přidat tento řádek
 }
 
 /* === PŘIHLÁŠENÍ KÓDEM A VÝBĚR HRY === */
@@ -276,6 +279,7 @@ function resetGameProgress() {
 function launchEscapeGame(mode = "standard") {
   state.mode = mode;
   resetGameProgress();
+  state.sessionId = `esc_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`; // <-- přidat tento řádek
   trackGamePlay(mode);
   state.startTime = Date.now();
 
@@ -2232,10 +2236,11 @@ document
     if (e.key === "Enter") checkChestCode();
   });
 
-/* === VÍTĚZSTVÍ + ODESLÁNÍ VÝSLEDKŮ DO TABULKY === */
-function sendResultsToSheets() {
-  if (!SHEETS_API_URL || state.resultsSent) return;
-  state.resultsSent = true;
+/* === PRŮBĚŽNÉ I FINÁLNÍ ODESLÁNÍ VÝSLEDKŮ DO TABULKY === */
+function sendResultsToSheets(isFinished = true) {
+  if (!SHEETS_API_URL) return;
+  if (isFinished && state.resultsSent) return;
+  if (isFinished) state.resultsSent = true;
 
   const elapsedSec = Math.max(
     1,
@@ -2243,7 +2248,10 @@ function sendResultsToSheets() {
   );
   const mins = Math.floor(elapsedSec / 60);
   const secs = elapsedSec % 60;
-  const timeFormatted = `${mins} min ${secs} s`;
+  const doneCount = Object.values(state.completed || {}).filter(Boolean).length;
+  const timeFormatted = isFinished
+    ? `${mins} min ${secs} s`
+    : `Rozehráno (${doneCount}/5)`;
 
   const modeLabel =
     state.mode === "easy"
@@ -2256,6 +2264,7 @@ function sendResultsToSheets() {
       : `${state.hintsUsed}× (${state.hintDetails.join(", ")})`;
 
   const payload = {
+    sessionId: state.sessionId || "",
     code: state.classCode || "Volná hra",
     name: `${state.playerName} [${modeLabel}]`,
     timeFormatted: timeFormatted,
