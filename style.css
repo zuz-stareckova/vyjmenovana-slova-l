@@ -695,6 +695,7 @@ h3 {
 }
 
 /* === MINIHRA 4: ÚČETNÍ KNIHA === */
+/* === MINIHRA 4: ÚČETNÍ KNIHA === */
 .book-page {
   background: #fffbeb;
   border: 2px solid #d97706;
@@ -705,19 +706,24 @@ h3 {
   box-shadow: inset 0 0 18px rgba(217, 119, 6, 0.15);
 }
 
+/* Výchozí stav – vypadá jako normální čitelný text */
 .book-word {
-  background: #fef08a;
-  padding: 2px 7px;
+  background: transparent;
+  border: 2px solid transparent;
+  padding: 1px 4px;
   border-radius: 6px;
-  border-bottom: 2px solid #ca8a04;
   cursor: pointer;
-  font-weight: 800;
+  font-weight: inherit;
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease;
 }
 
 .book-word.fixed {
   background: #bbf7d0;
-  border-bottom-color: #16a34a;
+  border-color: #16a34a;
   color: #166534;
+  font-weight: 800;
 }
 
 /* === MINIHRA 5: MOUČNÁ VÁHA === */
