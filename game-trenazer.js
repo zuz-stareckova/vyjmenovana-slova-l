@@ -1412,16 +1412,9 @@ async function sendResultsToSheets() {
       body: JSON.stringify(payload),
     });
   } catch (e) {
-    console.error("Chba při ukládání výsledků:", e);
+    console.error("Chyba při ukládání výsledků:", e);
   }
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-  if (IS_DEMO) {
-    const floatingHubBtn = document.getElementById("hub-floating-btn");
-    if (floatingHubBtn) floatingHubBtn.href = "index.html?demo=1";
-  }
-});
 
 /* === AUTOMATICKÉ SPUŠTĚNÍ Z ROZCESTNÍKU (BEZ ZNOVUPŘIHLÁŠENÍ) === */
 document.addEventListener("DOMContentLoaded", () => {
