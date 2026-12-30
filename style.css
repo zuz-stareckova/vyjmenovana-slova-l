@@ -1730,3 +1730,71 @@ h3 {
   border: 3px solid #16a34a;
   margin-bottom: 10px;
 }
+
+/* === TLAČÍTKA PRO VÝBĚR SAD V TRENAŽÉRU PO L === */
+#set-selector {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.set-btn {
+  font-family: "Nunito", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #451a03;
+  background: #fef3c7;
+  border: 2px solid #d97706;
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+  box-shadow: 0 2px 0 #b45309;
+}
+
+.set-btn:hover {
+  background: #fde68a;
+  transform: translateY(-1px);
+}
+
+.set-btn.active {
+  background: #d97706;
+  color: #ffffff;
+  border-color: #78350f;
+  box-shadow: 0 2px 0 #451a03;
+}
+
+.set-btn.completed {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+  box-shadow: 0 2px 0 #15803d;
+}
+
+.set-btn.completed.active {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #14532d;
+}
+
+.set-btn-random {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0c4a6e;
+  box-shadow: 0 2px 0 #0369a1;
+}
+
+.set-btn-random:hover {
+  background: #bae6fd;
+}
+
+.set-btn-random.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #075985;
+}
