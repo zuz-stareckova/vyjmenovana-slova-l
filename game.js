@@ -131,7 +131,7 @@ function recordMistake(detail) {
       `[${state.currentStation || "Truhla"}] ${detail}`,
     );
   }
-  sendResultsToGoogleSheet(false); // <-- přidat tento řádek
+  sendResultsToSheets(false); // <-- opravený název funkce pro hru po L
 }
 
 /* === PŘIHLÁŠENÍ KÓDEM A VÝBĚR HRY === */
