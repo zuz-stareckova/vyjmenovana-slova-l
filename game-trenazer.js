@@ -1315,6 +1315,41 @@ function openStation(id, setIdx = 0) {
   renderCurrentTask();
 }
 
+function openMixMode() {
+  state.currentStation = "mix";
+  state.currentSetIdx = RANDOM_SET_IDX;
+
+  // Vezme po 1–2 náhodných úlohách z každého z 5 stanovišť (celkem 6 úloh)
+  const pool = [];
+  for (let st = 1; st <= 5; st++) {
+    const items = (BANK[st] || []).map((task) => ({ ...task, _station: st }));
+    pool.push(...shuffle(items).slice(0, 2));
+  }
+  state.tasks = shuffle(pool).slice(0, TASKS_PER_SET);
+  state.idx = 0;
+  state.answered = false;
+
+  const backBtn = document.getElementById("btn-back-map");
+  if (backBtn) backBtn.classList.remove("invisible-slot");
+  const bubble = document.getElementById("vodnik-bubble");
+  if (bubble) bubble.classList.add("hidden");
+
+  document.getElementById("screen-map").classList.add("hidden");
+  document.getElementById("screen-station").classList.remove("hidden");
+  document.getElementById("station-feedback").classList.add("hidden");
+
+  document.getElementById("station-title").textContent = "🎲 Velký mix po L";
+  document.getElementById("station-desc").textContent =
+    "Náhodné úkoly ze všech 5 stanovišť mlýna!";
+  document.getElementById("station-bg").style.backgroundImage =
+    "url('mlyn_mapa.jpg')";
+
+  const sel = document.getElementById("set-selector");
+  if (sel) sel.innerHTML = "";
+
+  renderCurrentTask();
+}
+
 function showFeedback(text, isOk) {
   const box = document.getElementById("station-feedback");
   if (!box) return;
@@ -1324,6 +1359,23 @@ function showFeedback(text, isOk) {
 }
 
 function completeTrainerRound(id) {
+  if (id === "mix") {
+    playSuccess();
+    const box = document.getElementById("station-feedback");
+    if (box) {
+      box.innerHTML = `
+        <div>🎉 Skvěle! Zvládl jsi celý Velký mix ze všech stanovišť!</div>
+        <div style="margin-top: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+          <button class="btn-wood" onclick="showMap()">🗺️ Zpět na mapu mlýna</button>
+          <button class="btn-primary" onclick="openMixMode()">🎲 Další Velký mix</button>
+        </div>
+      `;
+      box.className = "feedback-box ok";
+      box.classList.remove("hidden");
+    }
+    return;
+  }
+
   state.starsByStation[id] = (state.starsByStation[id] || 0) + 1;
   if (
     state.currentSetIdx < TOTAL_FIXED_SETS &&
@@ -1431,8 +1483,8 @@ function renderSvgScale(angle, isBalanced, rightWord) {
 /* === VYKRESLENÍ AKTUÁLNÍ ÚLOHY === */
 function renderCurrentTask() {
   state.answered = false;
-  const st = state.currentStation;
   const task = state.tasks[state.idx];
+  const st = task._station || state.currentStation;
   const body = document.getElementById("station-body");
   document.getElementById("station-feedback").classList.add("hidden");
   state.currentHint = task.hint || "";
